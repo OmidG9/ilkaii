@@ -73,7 +73,7 @@ export default async function AdminCustomersPage({ searchParams }: { searchParam
       <AdminDataTable
         rows={result.items}
         rowKey={(customer) => customer.id}
-        emptyText="مشتری‌ای با این فیلترها یافت نشد."
+        emptyText="مشتری‌ای با این فیلتر‌ها یافت نشد."
         footer={<span>مجموع: {formatNumber(result.total)} مشتری — بخش‌ها: {Object.values(segmentLabels).join("، ")}</span>}
         columns={[
           { key: "name", header: "مشتری", render: (customer) => (

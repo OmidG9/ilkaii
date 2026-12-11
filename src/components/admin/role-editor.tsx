@@ -167,7 +167,7 @@ export function RoleEditor({ roles }: { roles: RoleRow[] }) {
           <Field label="کد نقش" htmlFor="role-code"><Input id="role-code" dir="ltr" required pattern="[A-Za-z0-9_]{3,40}" value={form.code} onChange={(event) => setForm({ ...form, code: event.target.value.toUpperCase() })} placeholder="STORE_MANAGER" /></Field>
           <Field label="نام نمایشی" htmlFor="role-name"><Input id="role-name" required value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} /></Field>
           <Field label="توضیح" htmlFor="role-desc"><Textarea id="role-desc" value={form.description} onChange={(event) => setForm({ ...form, description: event.target.value })} /></Field>
-          <p className="text-[11px] text-ink/45">دسترسی‌های انتخاب‌شده از نقش فعلی کپی می‌شوند و بعداً قابل ویرایش هستند.</p>
+          <p className="text-[11px] text-ink/45">دسترسی‌های انتخاب شده از نقش فعلی کپی می‌شوند و بعداً قابل ویرایش هستند.</p>
           <div className="flex justify-end gap-2">
             <button type="button" className={buttonStyles("ghost", "sm")} onClick={() => setCreateOpen(false)}>لغو</button>
             <button type="submit" className={buttonStyles("primary", "sm")} disabled={busy}>{busy ? "در حال ایجاد…" : "ایجاد نقش"}</button>

@@ -6,7 +6,7 @@ import { formatToman, toToman } from "@/lib/money";
 import { formatJalali } from "@/lib/persian";
 import { returnStatusLabels } from "@/lib/labels";
 
-export const metadata: Metadata = { title: "بازگشتها — مدیریت" };
+export const metadata: Metadata = { title: "بازگشت‌ها — مدیریت" };
 export const dynamic = "force-dynamic";
 
 export default async function AdminReturnsPage() {
@@ -36,8 +36,8 @@ export default async function AdminReturnsPage() {
   ];
   return (
     <div>
-      <h1 className="mb-2 text-3xl font-semibold">درخواستهای بازگشت</h1>
-      <p className="mb-8 text-sm text-ink/60">درخواستها را بررسی و نتیجه را ثبت کنید. پاسخ در حساب مشتری نمایش داده میشود.</p>
+      <h1 className="mb-2 text-3xl font-semibold">درخواست‌های بازگشت</h1>
+      <p className="mb-8 text-sm text-ink/60">درخواست‌ها را بررسی و نتیجه را ثبت کنید. پاسخ در حساب مشتری نمایش داده می‌شود.</p>
       <EntityManager
         endpoint="/api/admin/returns"
         fields={fields}
@@ -55,7 +55,7 @@ export default async function AdminReturnsPage() {
         canDelete={false}
         createLabel="ویرایش درخواست"
       />
-      <p className="mt-4 text-xs text-ink/45">وضعیتها: {Object.values(returnStatusLabels).join("، ")}</p>
+      <p className="mt-4 text-xs text-ink/45">وضعیت‌ها: {Object.values(returnStatusLabels).join("، ")}</p>
     </div>
   );
 }

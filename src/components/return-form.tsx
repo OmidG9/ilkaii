@@ -80,7 +80,7 @@ export function ReturnForm({ orderId, items }: { orderId: string; items: Returna
     <Card className="p-6">
       <h2 className="mb-2 text-lg font-semibold">درخواست بازگشت کالا</h2>
       <p className="mb-5 text-xs leading-6 text-ink/55">
-        کالاها و تعداد مورد نظر را انتخاب کنید. برای هر قلم، حداکثر تعداد قابل بازگشت نمایش داده می‌شود.
+        کالا‌ها و تعداد مورد نظر را انتخاب کنید. برای هر قلم، حداکثر تعداد قابل بازگشت نمایش داده می‌شود.
       </p>
       <form onSubmit={submit} className="space-y-4">
         <div className="space-y-3">
@@ -100,7 +100,7 @@ export function ReturnForm({ orderId, items }: { orderId: string; items: Returna
                       <span className="block text-sm font-medium">{item.productName}</span>
                       <span className="mt-1 block text-xs text-ink/50">
                         {item.variantName ? `${item.variantName} — ` : ""}
-                        خریداری‌شده: {formatNumber(item.quantity)} عدد
+                        خریداری شده: {formatNumber(item.quantity)} عدد
                       </span>
                       <span className="mt-1 block text-[10px] text-ink/40">
                         {disabled ? "قبلاً درخواست بازگشت ثبت شده است" : `قابل بازگشت: ${formatNumber(item.returnable)} عدد`}

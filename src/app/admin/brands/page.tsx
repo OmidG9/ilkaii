@@ -3,7 +3,7 @@ import { requirePagePermission } from "@/lib/auth/session";
 import { listBrands } from "@/services/admin";
 import { EntityManager, type EntityField } from "@/components/admin/entity-manager";
 
-export const metadata: Metadata = { title: "برندها — مدیریت" };
+export const metadata: Metadata = { title: "برند‌ها — مدیریت" };
 export const dynamic = "force-dynamic";
 
 export default async function AdminBrandsPage() {
@@ -16,8 +16,8 @@ export default async function AdminBrandsPage() {
   ];
   return (
     <div>
-      <h1 className="mb-2 text-3xl font-semibold">برندها</h1>
-      <p className="mb-8 text-sm text-ink/60">برندهای قابل انتخاب برای محصولات را مدیریت کنید.</p>
+      <h1 className="mb-2 text-3xl font-semibold">برند‌ها</h1>
+      <p className="mb-8 text-sm text-ink/60">برند‌های قابل انتخاب برای محصولات را مدیریت کنید.</p>
       <EntityManager
         endpoint="/api/admin/brands"
         fields={fields}

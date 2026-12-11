@@ -40,7 +40,7 @@ export async function parseBody<T extends z.ZodTypeAny>(request: Request, schema
 export function parseQuery<T extends z.ZodTypeAny>(request: NextRequest, schema: T): z.infer<T> {
   const params = Object.fromEntries(request.nextUrl.searchParams.entries());
   const result = schema.safeParse(params);
-  if (!result.success) throw new AppError(400, "VALIDATION_ERROR", "پارامترهای نامعتبر", {
+  if (!result.success) throw new AppError(400, "VALIDATION_ERROR", "پارامتر‌های نامعتبر", {
     fields: result.error.flatten().fieldErrors,
   });
   return result.data;

@@ -4,7 +4,7 @@ import { listBanners } from "@/services/cms";
 import { AdminCrudManager } from "@/components/admin/admin-crud";
 import { AdminPageHeader } from "@/components/admin/admin-widgets";
 
-export const metadata: Metadata = { title: "بنرها" };
+export const metadata: Metadata = { title: "بنر‌ها" };
 export const dynamic = "force-dynamic";
 
 export default async function AdminBannersPage() {
@@ -12,9 +12,9 @@ export default async function AdminBannersPage() {
   const banners = await listBanners();
   return (
     <div>
-      <AdminPageHeader title="بنرها" description="بنرهای صفحه اصلی و جایگاه‌های تبلیغاتی با زمان‌بندی و ترتیب دلخواه." />
+      <AdminPageHeader title="بنر‌ها" description="بنر‌های صفحه اصلی و جایگاه‌های تبلیغاتی با زمان‌بندی و ترتیب دلخواه." />
       <AdminCrudManager
-        title="همه بنرها"
+        title="همه بنر‌ها"
         endpoint="/api/admin/cms/banners"
         createLabel="بنر جدید"
         items={banners.map((banner) => ({

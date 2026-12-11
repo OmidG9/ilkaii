@@ -46,7 +46,7 @@ export async function getDashboardStats() {
     SELECT DATE_FORMAT(createdAt, '%Y-%m-%d') AS day,
            CAST(SUM(totalAmount) AS SIGNED) AS total,
            COUNT(*) AS count
-    FROM \`Order\`
+    FROM \`order\`
     WHERE paymentStatus = 'PAID' AND createdAt >= DATE_SUB(NOW(), INTERVAL 14 DAY)
     GROUP BY day ORDER BY day ASC
   `;
@@ -129,7 +129,7 @@ export async function updateOrderStatus(id: string, input: OrderStatusInput, act
     return getAdminOrder(id);
   }
   if (input.status === "REFUNDED") {
-    if (order.paymentStatus !== "PAID") throw Errors.conflict("فقط سفارش پرداخت‌شده قابل بازپرداخت است");
+    if (order.paymentStatus !== "PAID") throw Errors.conflict("فقط سفارش پرداخت شده قابل بازپرداخت است");
     // The status transition is a convenience full refund; partial refunds use
     // the dedicated refund form and ledger.
     const refunded = await prisma.refund.aggregate({
@@ -229,8 +229,8 @@ export async function updateCustomer(
   // Role grants are the highest-risk mutation: only the super admin may perform
   // them, and nobody may change their own role (lockout protection).
   if (input.role) {
-    if (actor.role !== "SUPER_ADMIN") throw Errors.forbidden("فقط مدیرکل میتواند نقشها را تغییر دهد");
-    if (id === actorId) throw Errors.conflict("نمیتوانید نقش خودتان را تغییر دهید");
+    if (actor.role !== "SUPER_ADMIN") throw Errors.forbidden("فقط مدیرکل می‌تواند نقش‌ها را تغییر دهد");
+    if (id === actorId) throw Errors.conflict("نمی‌توانید نقش خودتان را تغییر دهید");
   }
 
   const user = await prisma.$transaction(async (tx) => {
@@ -308,7 +308,7 @@ export async function processReturn(id: string, status: "APPROVED" | "REJECTED" 
     });
     if (!existing) throw Errors.notFound("درخواست بازگشت یافت نشد");
     if (existing.status === "COMPLETED" && status !== "COMPLETED") {
-      throw Errors.conflict("درخواست بازگشت تکمیل‌شده قابل تغییر نیست");
+      throw Errors.conflict("درخواست بازگشت تکمیل شده قابل تغییر نیست");
     }
     const updated = await tx.returnRequest.update({ where: { id }, data: { status, note: note ?? null } });
 

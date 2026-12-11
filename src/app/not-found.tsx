@@ -12,7 +12,7 @@ export default async function RootNotFound() {
         <p className="mt-10 font-display text-[110px] leading-none text-primary/15 sm:text-[150px]">404</p>
         <h1 className="mt-2 text-2xl font-semibold sm:text-4xl">صفحه‌ای که به دنبالش بودید پیدا نشد</h1>
         <p className="mx-auto mt-4 max-w-lg text-sm leading-8 text-ink/55">
-          آدرس ممکن است اشتباه تایپ شده باشد یا این صفحه جابه‌جا شده باشد. از مسیرهای زیر ادامه دهید.
+          آدرس ممکن است اشتباه تایپ شده باشد یا این صفحه جابه‌جا شده باشد. از مسیر‌های زیر ادامه دهید.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <ButtonLink href="/" size="lg"><Home className="h-4 w-4" /> خانه</ButtonLink>

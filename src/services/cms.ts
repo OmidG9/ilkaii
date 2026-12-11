@@ -92,7 +92,7 @@ export function sectionConfigTemplate(type: HomepageSectionTypeKey) {
     BANNER: { image: "/images/placeholder-wide.webp", href: "/shop", ctaLabel: "مشاهده" },
     FEATURED_CATEGORIES: { limit: 5, ctaLabel: "همه دسته‌بندی‌ها", ctaHref: "/shop" },
     FEATURED_PRODUCTS: { limit: 4, ctaLabel: "همه محصولات", ctaHref: "/shop" },
-    NEW_ARRIVALS: { limit: 4, ctaLabel: "مشاهده جدیدها", ctaHref: "/shop?newArrival=true" },
+    NEW_ARRIVALS: { limit: 4, ctaLabel: "مشاهده جدید‌ها", ctaHref: "/shop?newArrival=true" },
     BEST_SELLERS: { limit: 4, ctaLabel: "پرفروش‌ها", ctaHref: "/shop?sort=popular" },
     PROMOTIONAL: { heading: "مجموعه تازه", text: "توضیح کوتاه کمپین", ctaLabel: "خرید", ctaHref: "/shop", tone: "primary" },
     SEASONAL_COLLECTION: { heading: "کلکسیون فصل", text: "توضیح کوتاه", ctaLabel: "مشاهده", ctaHref: "/shop" },
@@ -268,7 +268,7 @@ export async function listCmsPages() {
 }
 
 function pageStatusData(status: string, scheduledAt?: Date | null) {
-  if (status === "SCHEDULED" && !scheduledAt) throw Errors.badRequest("برای انتشار زمان‌بندی‌شده، تاریخ لازم است");
+  if (status === "SCHEDULED" && !scheduledAt) throw Errors.badRequest("برای انتشار زمان‌بندی شده، تاریخ لازم است");
   return {
     publishedAt: status === "PUBLISHED" ? new Date() : null,
     scheduledAt: status === "SCHEDULED" ? scheduledAt ?? null : null,
@@ -399,7 +399,7 @@ export async function updateMenuItem(id: string, input: {
 
 export async function deleteMenuItem(id: string, actorId: string) {
   const children = await prisma.menuItem.count({ where: { parentId: id } });
-  if (children) throw Errors.conflict("ابتدا زیرمنوها را حذف یا جابجا کنید");
+  if (children) throw Errors.conflict("ابتدا زیرمنو‌ها را حذف یا جابجا کنید");
   const item = await prisma.menuItem.delete({ where: { id } });
   await audit({ actorId, action: "cms.menu_item_deleted", entity: "MenuItem", entityId: id, before: item });
 }

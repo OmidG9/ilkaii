@@ -133,7 +133,7 @@ export default async function BlogIndexPage() {
                 <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary"><PenLine className="h-5 w-5" /></span>
                 <h2 className="mt-6 text-balance text-3xl font-semibold">شمارهٔ اول در حال نوشتن است.</h2>
                 <p className="mt-4 max-w-xl text-sm leading-8 text-ink/55">
-                  ژورنال ilkaii جای تبلیغات نیست؛ محل نگه‌داشتن چیزهایی است که یاد گرفته‌ایم: انتخاب پارچه، نگهداری لباس، و این‌که چطور کمتر ولی دقیق‌تر بخریم.
+                  ژورنال ilkaii جای تبلیغات نیست؛ محل نگه‌داشتن چیز‌هایی است که یاد گرفته‌ایم: انتخاب پارچه، نگهداری لباس، و این‌که چطور کمتر ولی دقیق‌تر بخریم.
                 </p>
                 <div className="mt-8 grid gap-3 sm:grid-cols-2">
                   {[

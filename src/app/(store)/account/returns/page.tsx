@@ -6,7 +6,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { formatJalali, formatNumber } from "@/lib/persian";
 import { returnStatusLabels } from "@/lib/labels";
 
-export const metadata: Metadata = { title: "درخواستهای بازگشت", robots: { index: false } };
+export const metadata: Metadata = { title: "درخواست‌های بازگشت", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
 export default async function ReturnsPage() {
@@ -16,13 +16,13 @@ export default async function ReturnsPage() {
     <section>
       <SectionTitle
         title="مرجوعی‌ها و درخواست‌های بازگشت"
-        subtitle="درخواست‌های ثبت‌شده و وضعیت بررسی آن‌ها را اینجا ببینید."
+        subtitle="درخواست‌های ثبت شده و وضعیت بررسی آن‌ها را اینجا ببینید."
         href="/account/returns/new"
         linkLabel="ثبت درخواست جدید"
       />
       <Card className="mb-5 flex flex-wrap items-center justify-between gap-4 border-primary/20 bg-primary/[0.03] p-4">
         <p className="max-w-2xl text-xs leading-6 text-ink/60">
-          برای بازگرداندن کالا، سفارش ارسال‌شده یا تحویل‌شده را انتخاب کنید. مرجوعی تا ۷ روز پس از تحویل و در صورت استفاده
+          برای بازگرداندن کالا، سفارش ارسال شده یا تحویل شده را انتخاب کنید. مرجوعی تا ۷ روز پس از تحویل و در صورت استفاده
           نشدن کالا امکان‌پذیر است.
         </p>
         <ButtonLink href="/account/returns/new" size="sm">انتخاب سفارش و ثبت درخواست</ButtonLink>

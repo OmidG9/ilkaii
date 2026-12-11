@@ -69,11 +69,11 @@ export function PurchaseOrderActions({ orderId, status, hasReceived, lines }: Pr
       {["ORDERED", "PARTIAL"].includes(status) ? (
         <Card className="p-5">
           <h2 className="mb-1 text-sm font-semibold">رسید انبار</h2>
-          <p className="mb-4 text-[11px] text-ink/45">مقادیر دریافت‌شده را وارد کنید؛ می‌توانید بخشی از سفارش را دریافت کنید.</p>
+          <p className="mb-4 text-[11px] text-ink/45">مقادیر دریافت شده را وارد کنید؛ می‌توانید بخشی از سفارش را دریافت کنید.</p>
           <form onSubmit={receive} className="space-y-3">
             <div className="table-wrap">
               <table className="table-luxury min-w-[760px]">
-                <thead><tr><th>کالا</th><th>سفارش</th><th>دریافت‌شده</th><th>باقی‌مانده</th><th>بهای واحد</th><th>دریافت جدید</th></tr></thead>
+                <thead><tr><th>کالا</th><th>سفارش</th><th>دریافت شده</th><th>باقی‌مانده</th><th>بهای واحد</th><th>دریافت جدید</th></tr></thead>
                 <tbody>
                   {lines.map((line) => (
                     <tr key={line.id}>

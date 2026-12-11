@@ -74,7 +74,7 @@ export default async function HomePage() {
               <p className="max-w-md text-base leading-8 text-ink/65">{site.tagline}</p>
               <div className="flex flex-wrap gap-3">
                 <ButtonLink href="/shop" size="lg">مشاهده مجموعه</ButtonLink>
-                <ButtonLink href="/shop?newArrival=true" size="lg" variant="outline">جدیدترینها</ButtonLink>
+                <ButtonLink href="/shop?newArrival=true" size="lg" variant="outline">جدیدترین‌ها</ButtonLink>
               </div>
               <p className="text-xs text-ink/50">ارسال رایگان سفارش‌های بالای {formatToman(site.shipping.freeThreshold)}</p>
             </div>
@@ -109,7 +109,7 @@ export default async function HomePage() {
         {[
           { icon: Truck, title: "ارسال سراسر کشور", text: "پست و پیک با پیگیری" },
           { icon: ShieldCheck, title: "پرداخت امن", text: "تأیید server-side" },
-          { icon: RotateCcw, title: "بازگشت ۷ روزه", text: "طبق شرایط درجشده" },
+          { icon: RotateCcw, title: "بازگشت ۷ روزه", text: "طبق شرایط درج شده" },
           { icon: PackageCheck, title: "بستهبندی دقیق", text: "بررسی قبل از ارسال" },
         ].map(({ icon: Icon, title, text }) => (
           <div key={title} className="flex items-center gap-3 rounded-2xl border border-line bg-surface/70 px-4 py-4">
@@ -123,7 +123,7 @@ export default async function HomePage() {
       </section>
 
       <section className="container-luxury mt-20">
-        <SectionTitle title="دستهبندیها" subtitle="مسیرتان را برای پیدا کردن استایل مورد نظر کوتاه کنید" />
+        <SectionTitle title="دستهبندی‌ها" subtitle="مسیرتان را برای پیدا کردن استایل مورد نظر کوتاه کنید" />
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
           {categories.map((category) => {
             const collection = collectionForCategory(category.slug);
@@ -206,10 +206,10 @@ export default async function HomePage() {
         <div className="relative overflow-hidden rounded-luxury bg-primary px-8 py-12 text-white sm:px-14 sm:py-16">
           <div className="relative z-10 max-w-xl space-y-4">
             <p className="text-xs font-medium uppercase tracking-widest text-white/70">New Season</p>
-            <h2 className="text-3xl font-semibold sm:text-4xl">تازگیهایی که ارزش دیدن دارند</h2>
-            <p className="text-sm leading-7 text-white/80">مجموعهای از تازهترین طراحیها، با جزئیات دقیق و پارچههای منتخب.</p>
+            <h2 className="text-3xl font-semibold sm:text-4xl">تازگی‌هایی که ارزش دیدن دارند</h2>
+            <p className="text-sm leading-7 text-white/80">مجموع‌های از تازهترین طراحی‌ها، با جزئیات دقیق و پارچه‌های منتخب.</p>
             <Link href="/shop?newArrival=true" className="inline-flex min-h-12 items-center rounded-2xl bg-white px-6 text-sm font-semibold text-primary hover:bg-white/90">
-              مشاهده جدیدها
+              مشاهده جدید‌ها
             </Link>
           </div>
           <div aria-hidden className="absolute -left-10 -top-16 h-72 w-72 rounded-full border-40 border-white/5" />
@@ -217,12 +217,12 @@ export default async function HomePage() {
       </section>
 
       <section className="container-luxury mt-20">
-        <SectionTitle title="تازه رسیدهها" subtitle="اولین کسانی باشید که آنها را میبینید" href="/shop?newArrival=true" linkLabel="مشاهده همه" />
+        <SectionTitle title="تازه رسیده‌ها" subtitle="اولین کسانی باشید که آن‌ها را می‌بینید" href="/shop?newArrival=true" linkLabel="مشاهده همه" />
         <ProductGrid products={arrivals} />
       </section>
 
       <section className="container-luxury mt-20">
-        <SectionTitle title="پرفروشها" subtitle="محبوبترینها میان مشتریان" href="/shop?sort=popular" linkLabel="مشاهده همه" />
+        <SectionTitle title="پرفروش‌ها" subtitle="محبوبترین‌ها میان مشتریان" href="/shop?sort=popular" linkLabel="مشاهده همه" />
         <ProductGrid products={bestSellers} />
       </section>
 
@@ -270,7 +270,7 @@ export default async function HomePage() {
           <div>
             <h2 className="text-2xl font-semibold">سفارش خود را پیگیری کنید</h2>
             <p className="mt-2 text-sm text-ink/60">
-              امروز {formatJalali(new Date())} — سفارشها در روزهای کاری پردازش میشوند.
+              امروز {formatJalali(new Date())} — سفارش‌ها در روز‌های کاری پردازش می‌شوند.
             </p>
           </div>
           <ButtonLink href="/track" variant="outline" size="lg">پیگیری سفارش</ButtonLink>

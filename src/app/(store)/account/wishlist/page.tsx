@@ -4,7 +4,7 @@ import { listWishlist } from "@/services/account";
 import { WishlistView } from "@/components/wishlist-view";
 import { SectionTitle } from "@/components/ui/display";
 
-export const metadata: Metadata = { title: "علاقهمندیها", robots: { index: false } };
+export const metadata: Metadata = { title: "علاقهمندی‌ها", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
 export default async function WishlistPage() {
@@ -12,7 +12,7 @@ export default async function WishlistPage() {
   const items = await listWishlist(user.id);
   return (
     <section>
-      <SectionTitle title="علاقهمندیها" />
+      <SectionTitle title="علاقهمندی‌ها" />
       <WishlistView items={items} />
     </section>
   );

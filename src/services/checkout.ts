@@ -559,7 +559,7 @@ export async function cancelOrder(orderId: string, actorId: string | null, note?
         orderId,
         quantity: item.quantity,
         reason: "CANCELLATION",
-        note: note ?? (wasPaid ? "لغو سفارش" : "لغو سفارش پرداخت‌نشده"),
+        note: note ?? (wasPaid ? "لغو سفارش" : "لغو سفارش پرداخت نشده"),
         userId: actorId,
         referenceType: "ORDER",
         referenceId: orderId,
@@ -629,7 +629,7 @@ export async function expirePendingOrders(olderThanMinutes = 24 * 60, limit = 10
   let cancelled = 0;
   for (const order of stale) {
     try {
-      await cancelOrder(order.id, null, "لغو خودکار سفارش پرداخت‌نشده");
+      await cancelOrder(order.id, null, "لغو خودکار سفارش پرداخت نشده");
       cancelled += 1;
     } catch {
       // A race with a successful payment is expected; leave the order intact.

@@ -16,7 +16,7 @@ export default function StoreNotFound() {
               این قاب، در لوک‌بوک ما نیست.
             </h1>
             <p className="mt-5 max-w-lg text-sm leading-8 text-ink/55">
-              شاید آدرس تغییر کرده باشد، محصول از مجموعه خارج شده یا لینک ناقص باشد. نگران نباشید؛ مسیرهای خوبی همین نزدیکی هست.
+              شاید آدرس تغییر کرده باشد، محصول از مجموعه خارج شده یا لینک ناقص باشد. نگران نباشید؛ مسیر‌های خوبی همین نزدیکی هست.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <ButtonLink href="/" size="lg"><Home className="h-4 w-4" /> خانه</ButtonLink>

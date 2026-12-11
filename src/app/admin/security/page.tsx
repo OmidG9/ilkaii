@@ -29,7 +29,7 @@ export default async function AdminSecurityPage({ searchParams }: { searchParams
 
   return (
     <div className="space-y-6">
-      <AdminPageHeader title="امنیت و نشست‌ها" description="نشست‌های فعال مدیران و رویدادهای حساس امنیتی. توکن نشست هرگز به مرورگر بازگردانده نمی‌شود." />
+      <AdminPageHeader title="امنیت و نشست‌ها" description="نشست‌های فعال مدیران و رویداد‌های حساس امنیتی. توکن نشست هرگز به مرورگر بازگردانده نمی‌شود." />
       <Alert tone="info">محدودسازی نرخ درخواست در حافظه فرایند اجرا می‌شود؛ برای استقرار چندنمونه‌ای باید به Redis یا ذخیره‌سازی مشترک منتقل شود.</Alert>
 
       <section>
@@ -58,7 +58,7 @@ export default async function AdminSecurityPage({ searchParams }: { searchParams
       </section>
 
       <section>
-        <h2 className="mb-3 text-sm font-semibold">رویدادهای حساس اخیر</h2>
+        <h2 className="mb-3 text-sm font-semibold">رویداد‌های حساس اخیر</h2>
         <AdminDataTable
           rows={events}
           rowKey={(event) => event.id}

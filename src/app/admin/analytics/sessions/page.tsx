@@ -31,7 +31,7 @@ export default async function AdminAnalyticsSessionsPage({ searchParams }: { sea
     <div>
       <AdminPageHeader
         title="نشست‌های تحلیلی"
-        description="نمای حریم‌محور نشست‌های ناشناس. محتوای فرم‌ها، رمزها، کدهای یک‌بارمصرف و اطلاعات پرداخت هرگز ثبت نمی‌شوند."
+        description="نمای حریم‌محور نشست‌های ناشناس. محتوای فرم‌ها، رمز‌ها، کد‌های یک‌بارمصرف و اطلاعات پرداخت هرگز ثبت نمی‌شوند."
         actions={<AdminDateRangePicker />}
       />
       <p className="-mt-4 mb-4 text-[11px] text-ink/40">{RANGE_LABELS[range.key]} — {formatJalali(range.from)} تا {formatJalali(range.to)} — {formatNumber(result.total)} نشست</p>

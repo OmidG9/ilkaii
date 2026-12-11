@@ -39,7 +39,7 @@ export function IntegrationSecrets({ secrets }: { secrets: SecretMeta[] }) {
       const body = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(body?.error?.message ?? "عملیات ناموفق بود");
       setValue("");
-      setMessage({ tone: "success", text: action === "set" ? "راز به‌صورت رمزنگاری‌شده ذخیره شد." : "راز حذف شد." });
+      setMessage({ tone: "success", text: action === "set" ? "راز به‌صورت رمزنگاری شده ذخیره شد." : "راز حذف شد." });
       router.refresh();
     } catch (error) {
       setMessage({ tone: "error", text: error instanceof Error ? error.message : "خطای ارتباطی" });
@@ -49,7 +49,7 @@ export function IntegrationSecrets({ secrets }: { secrets: SecretMeta[] }) {
   return (
     <div className="grid gap-5 xl:grid-cols-[320px_1fr]">
       <aside className="admin-panel h-fit p-3">
-        <h2 className="mb-2 px-2 text-xs font-semibold text-ink/60">کلیدهای یکپارچه‌سازی</h2>
+        <h2 className="mb-2 px-2 text-xs font-semibold text-ink/60">کلید‌های یکپارچه‌سازی</h2>
         {groups.map((group) => (
           <div key={group} className="mb-3">
             <p className="px-2 py-1 text-[10px] text-ink/35">{group}</p>
@@ -83,12 +83,12 @@ export function IntegrationSecrets({ secrets }: { secrets: SecretMeta[] }) {
               <Input id="secret-value" type="password" dir="ltr" autoComplete="new-password" value={value} onChange={(event) => setValue(event.target.value)} />
             </Field>
             <div className="flex flex-wrap gap-2">
-              <Button type="button" size="sm" disabled={busy || !value} onClick={() => void save("set")}>{busy ? <Loader2 className="h-4 w-4 animate-spin" /> : null}ذخیره رمزنگاری‌شده</Button>
+              <Button type="button" size="sm" disabled={busy || !value} onClick={() => void save("set")}>{busy ? <Loader2 className="h-4 w-4 animate-spin" /> : null}ذخیره رمزنگاری شده</Button>
               {active.configured ? <Button type="button" size="sm" variant="danger" disabled={busy} onClick={() => void save("delete")}><Trash2 className="h-4 w-4" />حذف</Button> : null}
             </div>
             {message ? <Alert tone={message.tone}>{message.text}</Alert> : null}
             <p className="rounded-xl bg-canvas p-3 text-[10px] leading-5 text-ink/45">
-              رازها با AES-256-GCM و کلید مشتق‌شده از SESSION_SECRET رمزنگاری می‌شوند. پس از تغییر SESSION_SECRET، باید همه رازها دوباره وارد شوند. مقدار کامل هرگز به مرورگر ارسال نمی‌شود.
+              راز‌ها با AES-256-GCM و کلید مشتق شده از SESSION_SECRET رمزنگاری می‌شوند. پس از تغییر SESSION_SECRET، باید همه راز‌ها دوباره وارد شوند. مقدار کامل هرگز به مرورگر ارسال نمی‌شود.
             </p>
           </div>
         ) : <p className="text-sm text-ink/50">کلیدی موجود نیست.</p>}

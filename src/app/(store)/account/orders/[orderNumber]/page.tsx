@@ -69,7 +69,7 @@ export default async function OrderDetailPage({ params }: Props) {
       </div>
 
       <Card className="p-6">
-        <h2 className="mb-4 text-lg font-semibold">کالاها</h2>
+        <h2 className="mb-4 text-lg font-semibold">کالا‌ها</h2>
         <div className="space-y-4">
           {order.items.map((item) => (
             <div key={item.id} className="flex gap-4 border-b border-line/70 pb-4 last:border-0 last:pb-0">
@@ -89,7 +89,7 @@ export default async function OrderDetailPage({ params }: Props) {
           ))}
         </div>
         <dl className="mr-auto mt-6 max-w-xs space-y-2 text-sm">
-          <div className="flex justify-between"><dt className="text-ink/60">جمع کالاها</dt><dd dir="ltr">{formatToman(order.subtotal)}</dd></div>
+          <div className="flex justify-between"><dt className="text-ink/60">جمع کالا‌ها</dt><dd dir="ltr">{formatToman(order.subtotal)}</dd></div>
           <div className="flex justify-between"><dt className="text-ink/60">تخفیف</dt><dd dir="ltr">{formatToman(order.discount)}</dd></div>
           <div className="flex justify-between"><dt className="text-ink/60">ارسال</dt><dd dir="ltr">{formatToman(order.shipping)}</dd></div>
           <div className="flex justify-between border-t border-line pt-2 font-semibold"><dt>مبلغ نهایی</dt><dd dir="ltr" className="text-primary">{formatToman(order.total)}</dd></div>

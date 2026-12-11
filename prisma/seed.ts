@@ -23,7 +23,7 @@ const categories = [
 const products = [
   { slug: "oversized-hoodie", name: "هودی اورسایز زنانه", price: 890000, sale: 740000, category: "hoodies", colors: ["مشکی", "کرم"], sizes: ["S", "M", "L", "XL"] },
   { slug: "high-waist-legging", name: "لگینگ ورزشی کمر بلند", price: 590000, sale: null, category: "sportswear", colors: ["مشکی", "خاکستری"], sizes: ["S", "M", "L"] },
-  { slug: "floral-maxi-dress", name: "پیراهن ماکسی گلدار", price: 1290000, sale: 990000, category: "dresses", colors: ["سرمهای", "سبز"], sizes: ["S", "M", "L"] },
+  { slug: "floral-maxi-dress", name: "پیراهن ماکسی گلدار", price: 1290000, sale: 990000, category: "dresses", colors: ["سرم‌های", "سبز"], sizes: ["S", "M", "L"] },
   { slug: "light-autumn-jacket", name: "کاپشن سبک پاییزی", price: 2190000, sale: null, category: "outerwear", colors: ["بژ", "مشکی"], sizes: ["M", "L", "XL"] },
   { slug: "sports-crop-top", name: "تاپ ورزشی تاپیس", price: 420000, sale: 350000, category: "sportswear", colors: ["صورتی", "مشکی"], sizes: ["S", "M"] },
   { slug: "relaxed-jeans", name: "شلوار جین آزاد", price: 980000, sale: null, category: "pants", colors: ["آبی", "مشکی"], sizes: ["36", "38", "40"] },
@@ -136,18 +136,18 @@ async function main() {
     },
   });
   await prisma.$executeRaw`
-    UPDATE ProductVariant v JOIN Product p ON p.id = v.productId
+    UPDATE \`productvariant\` v JOIN \`product\` p ON p.id = v.productId
     SET v.costPrice = COALESCE(v.costPrice, ROUND(p.basePrice * 0.55, 2)),
         v.barcode = COALESCE(v.barcode, CONCAT('ILK-', v.sku)),
         v.location = COALESCE(v.location, CONCAT('A-', LPAD(MOD(CRC32(v.sku), 40) + 1, 2, '0'))),
         v.supplierId = COALESCE(v.supplierId, ${supplier.id})
   `;
   await prisma.$executeRaw`
-    INSERT INTO InventoryMovement (id, variantId, quantity, balanceAfter, reason, note)
+    INSERT INTO \`inventorymovement\` (id, variantId, quantity, balanceAfter, reason, note)
     SELECT CONCAT('seed-', v.id), v.id, v.stock, v.stock, 'RESTOCK', 'موجودی اولیه نمونه'
-    FROM ProductVariant v
+    FROM \`productvariant\` v
     WHERE v.stock > 0
-      AND NOT EXISTS (SELECT 1 FROM InventoryMovement m WHERE m.variantId = v.id)
+      AND NOT EXISTS (SELECT 1 FROM \`inventorymovement\` m WHERE m.variantId = v.id)
   `;
 
   await prisma.siteSetting.upsert({

@@ -34,7 +34,7 @@ export function ImageManager({ productId, images }: { productId: string; images:
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data?.error?.message ?? "عملیات ناموفق بود");
-      setMessage({ text: "تصویر بهروز شد.", tone: "success" });
+      setMessage({ text: "تصویر به‌روز شد.", tone: "success" });
       setUrl("");
       router.refresh();
     } catch (error) {

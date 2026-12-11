@@ -21,13 +21,13 @@ export default async function AnalyticsSessionDetailPage({ params }: { params: P
     <div className="space-y-5">
       <AdminPageHeader
         title="جزئیات نشست"
-        description="خط زمانی رویدادهای مجاز این نشست. اطلاعات هویتی فقط در صورت ورود مشتری و بر اساس دسترسی نقش نمایش داده می‌شود."
+        description="خط زمانی رویداد‌های مجاز این نشست. اطلاعات هویتی فقط در صورت ورود مشتری و بر اساس دسترسی نقش نمایش داده می‌شود."
         actions={<Link href="/admin/analytics/sessions" className="inline-flex min-h-10 items-center rounded-xl border border-line px-4 text-sm hover:border-primary">بازگشت به نشست‌ها</Link>}
       />
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <AdminStatCard label="مدت نشست" value={formatSeconds(duration)} />
         <AdminStatCard label="بازدید صفحه" value={formatNumber(session.pageViews)} />
-        <AdminStatCard label="رویدادها" value={formatNumber(session.eventCount)} />
+        <AdminStatCard label="رویداد‌ها" value={formatNumber(session.eventCount)} />
         <AdminStatCard label="دستگاه" value={session.device ?? "—"} hint={session.browser ?? undefined} />
       </div>
 

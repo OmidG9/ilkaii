@@ -30,7 +30,7 @@ const TEMPLATES: Record<string, unknown> = {
   BANNER: { image: "/uploads/example.webp", alt: "بنر", href: "/shop", ctaLabel: "مشاهده" },
   FEATURED_CATEGORIES: { categoryIds: [], limit: 5, ctaLabel: "همه دسته‌ها", ctaHref: "/shop" },
   FEATURED_PRODUCTS: { productIds: [], limit: 4, ctaLabel: "همه محصولات", ctaHref: "/shop" },
-  NEW_ARRIVALS: { limit: 4, ctaLabel: "مشاهده جدیدها", ctaHref: "/shop?newArrival=true" },
+  NEW_ARRIVALS: { limit: 4, ctaLabel: "مشاهده جدید‌ها", ctaHref: "/shop?newArrival=true" },
   BEST_SELLERS: { limit: 4, ctaLabel: "پرفروش‌ها", ctaHref: "/shop?sort=popular" },
   PROMOTIONAL: { heading: "مجموعه تازه", text: "متن کوتاه کمپین", ctaLabel: "خرید", ctaHref: "/shop", tone: "primary" },
   SEASONAL_COLLECTION: { heading: "کلکسیون فصل", text: "متن کوتاه", ctaLabel: "مشاهده", ctaHref: "/shop" },
@@ -185,7 +185,7 @@ export function HomepageBuilder({ sections }: { sections: SectionRow[] }) {
           <Field label="شروع نمایش" htmlFor="sec-start"><Input id="sec-start" type="datetime-local" dir="ltr" value={form.startsAt} onChange={(event) => setForm({ ...form, startsAt: event.target.value })} /></Field>
           <Field label="پایان نمایش" htmlFor="sec-end"><Input id="sec-end" type="datetime-local" dir="ltr" value={form.endsAt} onChange={(event) => setForm({ ...form, endsAt: event.target.value })} /></Field>
           <div className="sm:col-span-2">
-            <Field label="تنظیمات بخش (JSON)" hint="فقط فیلدهای مجاز هر نوع پذیرفته می‌شوند. متن‌ها به‌صورت امن و escape شده رندر می‌شوند." htmlFor="sec-config">
+            <Field label="تنظیمات بخش (JSON)" hint="فقط فیلد‌های مجاز هر نوع پذیرفته می‌شوند. متن‌ها به‌صورت امن و escape شده رندر می‌شوند." htmlFor="sec-config">
               <Textarea id="sec-config" rows={12} dir="ltr" required value={form.config} onChange={(event) => setForm({ ...form, config: event.target.value })} />
             </Field>
           </div>

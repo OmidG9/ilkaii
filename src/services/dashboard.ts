@@ -85,33 +85,33 @@ export async function getDashboardData(range: DateRange): Promise<DashboardData>
       SELECT DATE_FORMAT(DATE_ADD(COALESCE(paidAt, createdAt), INTERVAL 210 MINUTE), '%Y-%m-%d') AS day,
              CAST(SUM(totalAmount) AS SIGNED) AS total,
              COUNT(*) AS count
-      FROM \`Order\`
+      FROM \`order\`
       WHERE paymentStatus IN ('PAID', 'REFUNDED') AND COALESCE(paidAt, createdAt) BETWEEN ${from} AND ${to}
       GROUP BY day ORDER BY day ASC`),
     prisma.$queryRaw<Array<{ day: string; count: unknown; total: unknown }>>(Prisma.sql`
       SELECT DATE_FORMAT(DATE_ADD(createdAt, INTERVAL 210 MINUTE), '%Y-%m-%d') AS day,
              COUNT(*) AS count, CAST(SUM(totalAmount) AS SIGNED) AS total
-      FROM \`Order\`
+      FROM \`order\`
       WHERE createdAt BETWEEN ${from} AND ${to}
       GROUP BY day ORDER BY day ASC`),
     prisma.$queryRaw<Array<{ day: string; sessions: unknown; pageViews: unknown }>>(Prisma.sql`
       SELECT DATE_FORMAT(day, '%Y-%m-%d') AS day, sessions, pageViews
-      FROM AnalyticsDailyAggregate
+      FROM \`analyticsdailyaggregate\`
       WHERE day BETWEEN ${toIsoDay(from)} AND ${toIsoDay(to)}
       ORDER BY day ASC`),
     prisma.$queryRaw<Array<{ name: string; total: unknown; quantity: unknown }>>(Prisma.sql`
       SELECT c.name AS name, CAST(SUM(oi.lineTotal) AS SIGNED) AS total, CAST(SUM(oi.quantity) AS SIGNED) AS quantity
-      FROM OrderItem oi
-      JOIN \`Order\` o ON o.id = oi.orderId
-      JOIN Product p ON p.id = oi.productId
-      JOIN Category c ON c.id = p.categoryId
+      FROM \`orderitem\` oi
+      JOIN \`order\` o ON o.id = oi.orderId
+      JOIN \`product\` p ON p.id = oi.productId
+      JOIN \`category\` c ON c.id = p.categoryId
       WHERE o.paymentStatus = 'PAID' AND o.createdAt BETWEEN ${from} AND ${to}
       GROUP BY c.id, c.name ORDER BY total DESC LIMIT 8`),
     prisma.$queryRaw<Array<{ id: string; name: string; total: unknown; quantity: unknown }>>(Prisma.sql`
       SELECT p.id AS id, p.name AS name, CAST(SUM(oi.lineTotal) AS SIGNED) AS total, CAST(SUM(oi.quantity) AS SIGNED) AS quantity
-      FROM OrderItem oi
-      JOIN \`Order\` o ON o.id = oi.orderId
-      JOIN Product p ON p.id = oi.productId
+      FROM \`orderitem\` oi
+      JOIN \`order\` o ON o.id = oi.orderId
+      JOIN \`product\` p ON p.id = oi.productId
       WHERE o.paymentStatus = 'PAID' AND o.createdAt BETWEEN ${from} AND ${to}
       GROUP BY p.id, p.name ORDER BY total DESC LIMIT 8`),
     prisma.$queryRaw<Array<{ label: string; sessions: unknown; purchases: unknown; revenue: unknown }>>(Prisma.sql`
@@ -122,8 +122,8 @@ export async function getDashboardData(range: DateRange): Promise<DashboardData>
                THEN CAST(JSON_UNQUOTE(JSON_EXTRACT(e.metadata, '$.revenue')) AS DECIMAL(14,2))
                WHEN e.name='refund' THEN -CAST(JSON_UNQUOTE(JSON_EXTRACT(e.metadata, '$.revenue')) AS DECIMAL(14,2))
                ELSE 0 END), 0) AS SIGNED) AS revenue
-      FROM AnalyticsSession s
-      LEFT JOIN AnalyticsEvent e ON e.sessionId = s.id
+      FROM \`analyticssession\` s
+      LEFT JOIN \`analyticsevent\` e ON e.sessionId = s.id
       WHERE s.firstSeenAt BETWEEN ${from} AND ${to}
       GROUP BY label ORDER BY sessions DESC LIMIT 8`),
     prisma.orderItem.groupBy({

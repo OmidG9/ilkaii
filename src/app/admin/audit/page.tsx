@@ -24,7 +24,7 @@ export default async function AdminAuditPage({ searchParams }: { searchParams: P
     <div>
       <AdminPageHeader
         title="گزارش اقدامات"
-        description="هر اقدام حساس مدیران با شناسه درخواست، کاربر، زمان و در صورت لزوم تصویر قبل/بعد ثبت می‌شود. رازها و اطلاعات کارت هرگز در گزارش نوشته نمی‌شوند."
+        description="هر اقدام حساس مدیران با شناسه درخواست، کاربر، زمان و در صورت لزوم تصویر قبل/بعد ثبت می‌شود. راز‌ها و اطلاعات کارت هرگز در گزارش نوشته نمی‌شوند."
       />
       <AdminFilters resetHref="/admin/audit">
         <input name="q" defaultValue={q} placeholder="اقدام، موبایل، شناسه یا requestId" className="field max-w-xs flex-1" dir="ltr" aria-label="جستجوی گزارش" />
@@ -40,7 +40,7 @@ export default async function AdminAuditPage({ searchParams }: { searchParams: P
       <AdminDataTable
         rows={result.items}
         rowKey={(log) => log.id}
-        emptyText="گزارشی با این فیلترها یافت نشد."
+        emptyText="گزارشی با این فیلتر‌ها یافت نشد."
         footer={<span>مجموع: {result.total.toLocaleString("fa-IR")} گزارش</span>}
         columns={[
           { key: "createdAt", header: "زمان", render: (log) => <span className="whitespace-nowrap text-[11px]">{formatJalali(log.createdAt, true)}</span> },

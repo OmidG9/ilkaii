@@ -38,7 +38,7 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
       <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
         <div className="space-y-6">
           <Card className="p-6">
-            <h2 className="mb-4 text-lg font-semibold">کالاها</h2>
+            <h2 className="mb-4 text-lg font-semibold">کالا‌ها</h2>
             <div className="space-y-3">
               {order.items.map((item) => (
                 <div key={item.id} className="flex flex-wrap items-start justify-between gap-3 border-b border-line/70 pb-3 last:border-0 last:pb-0">
@@ -55,7 +55,7 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
               ))}
             </div>
             <dl className="mr-auto mt-6 max-w-xs space-y-2 text-sm">
-              <div className="flex justify-between"><dt className="text-ink/60">جمع کالاها</dt><dd dir="ltr">{formatToman(order.subtotal)}</dd></div>
+              <div className="flex justify-between"><dt className="text-ink/60">جمع کالا‌ها</dt><dd dir="ltr">{formatToman(order.subtotal)}</dd></div>
               <div className="flex justify-between"><dt className="text-ink/60">تخفیف</dt><dd dir="ltr">{formatToman(order.discount)}</dd></div>
               <div className="flex justify-between"><dt className="text-ink/60">ارسال</dt><dd dir="ltr">{formatToman(order.shipping)}</dd></div>
               <div className="flex justify-between border-t border-line pt-2 font-semibold"><dt>مبلغ نهایی</dt><dd dir="ltr" className="text-primary">{formatToman(order.total)}</dd></div>
@@ -83,13 +83,13 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
                   <p className="text-xs text-ink/50">{formatJalali(entry.createdAt)} {entry.note ? `— ${entry.note}` : ""}</p>
                 </li>
               ))}
-              {!order.statusHistory.length ? <li className="text-sm text-ink/55">تاریخچهای ثبت نشده است.</li> : null}
+              {!order.statusHistory.length ? <li className="text-sm text-ink/55">تاریخچ‌های ثبت نشده است.</li> : null}
             </ol>
           </Card>
 
           {order.payments.length ? (
             <Card className="p-6">
-              <h2 className="mb-4 text-lg font-semibold">پرداختها</h2>
+              <h2 className="mb-4 text-lg font-semibold">پرداخت‌ها</h2>
               {order.paymentGateway ? (
                 <p className="mb-3 text-xs text-ink/50">درگاه انتخابی: <span className="font-medium text-ink/75">{paymentGatewayLabels[order.paymentGateway] ?? order.paymentGateway}</span></p>
               ) : null}
@@ -115,7 +115,7 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
             <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
               <h2 className="text-lg font-semibold">بازپرداخت‌ها</h2>
               <p className="text-xs text-ink/55">
-                ثبت‌شده: {formatToman(order.refundedTotal)} — باقی‌مانده: {formatToman(order.remainingRefundable)}
+                ثبت شده: {formatToman(order.refundedTotal)} — باقی‌مانده: {formatToman(order.remainingRefundable)}
               </p>
             </div>
             {order.refunds.length ? (
@@ -156,7 +156,7 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
         </div>
       </div>
 
-      <SectionTitle title="ارجاع" linkLabel="بازگشت به سفارشها" href="/admin/orders" />
+      <SectionTitle title="ارجاع" linkLabel="بازگشت به سفارش‌ها" href="/admin/orders" />
     </div>
   );
 }

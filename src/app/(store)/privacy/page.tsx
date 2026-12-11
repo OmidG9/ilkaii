@@ -34,8 +34,8 @@ export default async function PrivacyPage() {
           {[
             { icon: UserRound, title: "هویت و تماس", text: "نام، شماره موبایل، ایمیل و آدرس تحویل برای پردازش سفارش." },
             { icon: Database, title: "سفارش‌ها", text: "اقلام، مبلغ، وضعیت و تاریخچهٔ ارسال برای پشتیبانی و پیگیری." },
-            { icon: Cookie, title: "تحلیل رفتار", text: "رویدادهای ناشناس برای بهبود فروشگاه؛ تنها با رضایت شما وقتی لازم است." },
-            { icon: LockKeyhole, title: "امنیت", text: "نشست‌ها با توکن امضاشده و قابل ابطال؛ کدهای تأیید به‌صورت هش ذخیره می‌شوند." },
+            { icon: Cookie, title: "تحلیل رفتار", text: "رویداد‌های ناشناس برای بهبود فروشگاه؛ تنها با رضایت شما وقتی لازم است." },
+            { icon: LockKeyhole, title: "امنیت", text: "نشست‌ها با توکن امضا شده و قابل ابطال؛ کد‌های تأیید به‌صورت هش ذخیره می‌شوند." },
           ].map(({ icon: Icon, title, text }) => (
             <div key={title} className="rounded-2xl border border-line bg-canvas p-4">
               <Icon className="h-5 w-5 text-primary" />
@@ -75,7 +75,7 @@ export default async function PrivacyPage() {
       </section>
 
       <p className="rounded-2xl bg-canvas px-4 py-3 text-xs leading-6 text-ink/45">
-        با استفاده از فروشگاه، با این سیاست و پردازش اطلاعات برای اهداف توضیح‌داده‌شده موافقت می‌کنید. این متن ممکن است با تغییر رویه‌ها به‌روزرسانی شود.
+        با استفاده از فروشگاه، با این سیاست و پردازش اطلاعات برای اهداف توضیح داده شده موافقت می‌کنید. این متن ممکن است با تغییر رویه‌ها به‌روزرسانی شود.
       </p>
     </LegalPage>
   );

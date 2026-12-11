@@ -24,25 +24,25 @@ export default async function AdminCmsPage() {
 
   return (
     <div className="space-y-6">
-      <AdminPageHeader title="مدیریت محتوا" description="صفحه اصلی، صفحات، بنرها، منوها، رسانه و وبلاگ را بدون تغییر کد مدیریت کنید." />
+      <AdminPageHeader title="مدیریت محتوا" description="صفحه اصلی، صفحات، بنر‌ها، منو‌ها، رسانه و وبلاگ را بدون تغییر کد مدیریت کنید." />
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <AdminStatCard label="صفحات" value={formatNumber(pages)} hint={`منتشرشده: ${formatNumber(publishedPages)}`} icon={<FileText className="h-5 w-5" />} href="/admin/cms/pages" />
+        <AdminStatCard label="صفحات" value={formatNumber(pages)} hint={`منتشر شده: ${formatNumber(publishedPages)}`} icon={<FileText className="h-5 w-5" />} href="/admin/cms/pages" />
         <AdminStatCard label="نوشته‌های وبلاگ" value={formatNumber(posts)} icon={<Newspaper className="h-5 w-5" />} href="/admin/cms/blog" />
-        <AdminStatCard label="بنرهای فعال" value={formatNumber(banners)} icon={<ImageIcon className="h-5 w-5" />} href="/admin/cms/banners" />
+        <AdminStatCard label="بنر‌های فعال" value={formatNumber(banners)} icon={<ImageIcon className="h-5 w-5" />} href="/admin/cms/banners" />
         <AdminStatCard label="بخش‌های صفحه اصلی" value={formatNumber(sections)} icon={<LayoutTemplate className="h-5 w-5" />} href="/admin/cms/homepage" />
-        <AdminStatCard label="منوها" value={formatNumber(menus)} icon={<Navigation className="h-5 w-5" />} href="/admin/cms/menus" />
+        <AdminStatCard label="منو‌ها" value={formatNumber(menus)} icon={<Navigation className="h-5 w-5" />} href="/admin/cms/menus" />
         <AdminStatCard label="فایل‌های رسانه" value={formatNumber(media.files)} hint={`${formatNumber(Math.round(media.bytes / 1024))} کیلوبایت`} icon={<Images className="h-5 w-5" />} href="/admin/cms/media" />
         <AdminStatCard label="منوی پایین" value="مدیریت" icon={<PanelBottom className="h-5 w-5" />} href="/admin/cms/footer" />
       </div>
 
       <section className="admin-panel p-5">
-        <h2 className="mb-3 text-sm font-semibold">میان‌برهای محتوا</h2>
+        <h2 className="mb-3 text-sm font-semibold">میان‌بر‌های محتوا</h2>
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {[
             { href: "/admin/cms/pages", label: "ایجاد و ویرایش صفحات" },
             { href: "/admin/cms/homepage", label: "ساخت صفحه اصلی" },
-            { href: "/admin/cms/banners", label: "مدیریت بنرها" },
-            { href: "/admin/cms/menus", label: "منوهای سربرگ و موبایل" },
+            { href: "/admin/cms/banners", label: "مدیریت بنر‌ها" },
+            { href: "/admin/cms/menus", label: "منو‌های سربرگ و موبایل" },
             { href: "/admin/cms/media", label: "کتابخانه رسانه" },
             { href: "/admin/cms/blog", label: "وبلاگ" },
             { href: "/admin/cms/footer", label: "محتوای پایین صفحه" },

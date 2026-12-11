@@ -6,7 +6,7 @@ import { AdminDataTable, AdminPageHeader } from "@/components/admin/admin-widget
 import { formatJalali, formatNumber } from "@/lib/persian";
 import { formatToman } from "@/lib/money";
 
-export const metadata: Metadata = { title: "سبدهای رهاشده" };
+export const metadata: Metadata = { title: "سبد‌های رها شده" };
 export const dynamic = "force-dynamic";
 
 export default async function AdminAbandonedCartsPage() {
@@ -16,13 +16,13 @@ export default async function AdminAbandonedCartsPage() {
   return (
     <div>
       <AdminPageHeader
-        title="سبدهای رهاشده"
+        title="سبد‌های رها شده"
         description={`${formatNumber(carts.length)} سبد بدون خرید در بیش از ۲ ساعت گذشته — ارزش کل ${formatToman(totalValue)}. ارسال پیام فقط برای کاربران دارای رضایت بازاریابی مجاز است.`}
       />
       <AdminDataTable
         rows={carts}
         rowKey={(cart) => cart.id}
-        emptyText="سبد رهاشده‌ای وجود ندارد."
+        emptyText="سبد رها شده‌ای وجود ندارد."
         columns={[
           { key: "user", header: "مشتری", render: (cart) => cart.user ? (
             <div>

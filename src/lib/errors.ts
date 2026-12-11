@@ -21,7 +21,7 @@ export const Errors = {
     new AppError(404, "NOT_FOUND", message),
   conflict: (message = "تضاد با وضعیت فعلی") =>
     new AppError(409, "CONFLICT", message),
-  tooMany: (message = "درخواستهای زیادی ارسال شده است") =>
+  tooMany: (message = "درخواست‌های زیادی ارسال شده است") =>
     new AppError(429, "RATE_LIMITED", message),
   unavailable: (message = "سرویس موقتاً در دسترس نیست") =>
     new AppError(503, "UNAVAILABLE", message),

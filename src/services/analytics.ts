@@ -245,85 +245,85 @@ export async function getAnalyticsDashboard(range: DateRange) {
     prisma.$queryRaw<Array<{ newVisitors: unknown; returningVisitors: unknown }>>(Prisma.sql`
       SELECT SUM(CASE WHEN firstSeenAt >= ${from} THEN 1 ELSE 0 END) AS newVisitors,
              SUM(CASE WHEN firstSeenAt < ${from} THEN 1 ELSE 0 END) AS returningVisitors
-      FROM AnalyticsSession WHERE lastSeenAt BETWEEN ${from} AND ${to}`),
+      FROM \`analyticssession\` WHERE lastSeenAt BETWEEN ${from} AND ${to}`),
     prisma.$queryRaw<Array<{ source: string; sessions: unknown; purchases: unknown; revenue: unknown }>>(Prisma.sql`
       SELECT COALESCE(NULLIF(s.utmSource,''),'direct') AS source,
              COUNT(DISTINCT s.id) AS sessions,
              COUNT(DISTINCT CASE WHEN e.name='purchase' THEN e.id END) AS purchases,
              CAST(COALESCE(SUM(CASE WHEN e.name='purchase' THEN CAST(JSON_UNQUOTE(JSON_EXTRACT(e.metadata,'$.revenue')) AS DECIMAL(14,2)) WHEN e.name='refund' THEN -CAST(JSON_UNQUOTE(JSON_EXTRACT(e.metadata,'$.revenue')) AS DECIMAL(14,2)) ELSE 0 END),0) AS SIGNED) AS revenue
-      FROM AnalyticsSession s
-      LEFT JOIN AnalyticsEvent e ON e.sessionId=s.id AND e.createdAt BETWEEN ${from} AND ${to}
+      FROM \`analyticssession\` s
+      LEFT JOIN \`analyticsevent\` e ON e.sessionId=s.id AND e.createdAt BETWEEN ${from} AND ${to}
       WHERE s.firstSeenAt BETWEEN ${from} AND ${to}
       GROUP BY source ORDER BY sessions DESC LIMIT 12`),
     prisma.$queryRaw<Array<{ label: string; value: unknown }>>(Prisma.sql`
-      SELECT COALESCE(device,'unknown') AS label, COUNT(*) AS value FROM AnalyticsSession
+      SELECT COALESCE(device,'unknown') AS label, COUNT(*) AS value FROM \`analyticssession\`
       WHERE firstSeenAt BETWEEN ${from} AND ${to} GROUP BY label ORDER BY value DESC`),
     prisma.$queryRaw<Array<{ label: string; value: unknown }>>(Prisma.sql`
-      SELECT COALESCE(entryPath,'/') AS label, COUNT(*) AS value FROM AnalyticsSession
+      SELECT COALESCE(entryPath,'/') AS label, COUNT(*) AS value FROM \`analyticssession\`
       WHERE firstSeenAt BETWEEN ${from} AND ${to} GROUP BY label ORDER BY value DESC LIMIT 10`),
     prisma.$queryRaw<Array<{ label: string; value: unknown }>>(Prisma.sql`
-      SELECT COALESCE(exitPath,'/') AS label, COUNT(*) AS value FROM AnalyticsSession
+      SELECT COALESCE(exitPath,'/') AS label, COUNT(*) AS value FROM \`analyticssession\`
       WHERE lastSeenAt BETWEEN ${from} AND ${to} GROUP BY label ORDER BY value DESC LIMIT 10`),
     prisma.$queryRaw<Array<{ productId: string; views: unknown; sessions: unknown }>>(Prisma.sql`
       SELECT productId, COUNT(*) AS views, COUNT(DISTINCT sessionId) AS sessions
-      FROM AnalyticsEvent WHERE name='product_view' AND createdAt BETWEEN ${from} AND ${to} AND productId IS NOT NULL
+      FROM \`analyticsevent\` WHERE name='product_view' AND createdAt BETWEEN ${from} AND ${to} AND productId IS NOT NULL
       GROUP BY productId ORDER BY views DESC LIMIT 15`),
     prisma.$queryRaw<Array<{ productId: string; quantity: unknown; revenue: unknown }>>(Prisma.sql`
       SELECT oi.productId AS productId, CAST(SUM(oi.quantity) AS SIGNED) AS quantity, CAST(SUM(oi.lineTotal) AS SIGNED) AS revenue
-      FROM OrderItem oi JOIN \`Order\` o ON o.id=oi.orderId
+      FROM \`orderitem\` oi JOIN \`order\` o ON o.id=oi.orderId
       WHERE o.paymentStatus='PAID' AND o.createdAt BETWEEN ${from} AND ${to} AND oi.productId IS NOT NULL
       GROUP BY oi.productId ORDER BY quantity DESC LIMIT 15`),
     prisma.$queryRaw<Array<{ label: string; value: unknown }>>(Prisma.sql`
       SELECT COALESCE(JSON_UNQUOTE(JSON_EXTRACT(metadata,'$.size')),'نامشخص') AS label, COUNT(*) AS value
-      FROM AnalyticsEvent WHERE name='variant_selected' AND createdAt BETWEEN ${from} AND ${to}
+      FROM \`analyticsevent\` WHERE name='variant_selected' AND createdAt BETWEEN ${from} AND ${to}
       GROUP BY label ORDER BY value DESC LIMIT 10`),
     prisma.$queryRaw<Array<{ label: string; value: unknown }>>(Prisma.sql`
       SELECT COALESCE(JSON_UNQUOTE(JSON_EXTRACT(metadata,'$.color')),'نامشخص') AS label, COUNT(*) AS value
-      FROM AnalyticsEvent WHERE name='variant_selected' AND createdAt BETWEEN ${from} AND ${to}
+      FROM \`analyticsevent\` WHERE name='variant_selected' AND createdAt BETWEEN ${from} AND ${to}
       GROUP BY label ORDER BY value DESC LIMIT 10`),
     prisma.analyticsEvent.findMany({ where: { name: "add_to_cart", createdAt: { gte: from, lte: to } }, distinct: ["sessionId"], select: { sessionId: true } }),
     prisma.analyticsEvent.findMany({ where: { name: "product_view", createdAt: { gte: from, lte: to } }, distinct: ["sessionId"], select: { sessionId: true } }),
     prisma.$queryRaw<Array<{ visitors: unknown; productView: unknown; addToCart: unknown; checkout: unknown; payment: unknown; purchase: unknown }>>(Prisma.sql`
       SELECT
-        (SELECT COUNT(DISTINCT sessionId) FROM AnalyticsEvent WHERE createdAt BETWEEN ${from} AND ${to}) AS visitors,
-        (SELECT COUNT(DISTINCT sessionId) FROM AnalyticsEvent WHERE name='product_view' AND createdAt BETWEEN ${from} AND ${to}) AS productView,
-        (SELECT COUNT(DISTINCT sessionId) FROM AnalyticsEvent WHERE name='add_to_cart' AND createdAt BETWEEN ${from} AND ${to}) AS addToCart,
-        (SELECT COUNT(DISTINCT sessionId) FROM AnalyticsEvent WHERE name='begin_checkout' AND createdAt BETWEEN ${from} AND ${to}) AS checkout,
-        (SELECT COUNT(DISTINCT sessionId) FROM AnalyticsEvent WHERE name='payment_initiated' AND createdAt BETWEEN ${from} AND ${to}) AS payment,
-        (SELECT COUNT(DISTINCT sessionId) FROM AnalyticsEvent WHERE name='purchase' AND createdAt BETWEEN ${from} AND ${to}) AS purchase`),
+        (SELECT COUNT(DISTINCT sessionId) FROM \`analyticsevent\` WHERE createdAt BETWEEN ${from} AND ${to}) AS visitors,
+        (SELECT COUNT(DISTINCT sessionId) FROM \`analyticsevent\` WHERE name='product_view' AND createdAt BETWEEN ${from} AND ${to}) AS productView,
+        (SELECT COUNT(DISTINCT sessionId) FROM \`analyticsevent\` WHERE name='add_to_cart' AND createdAt BETWEEN ${from} AND ${to}) AS addToCart,
+        (SELECT COUNT(DISTINCT sessionId) FROM \`analyticsevent\` WHERE name='begin_checkout' AND createdAt BETWEEN ${from} AND ${to}) AS checkout,
+        (SELECT COUNT(DISTINCT sessionId) FROM \`analyticsevent\` WHERE name='payment_initiated' AND createdAt BETWEEN ${from} AND ${to}) AS payment,
+        (SELECT COUNT(DISTINCT sessionId) FROM \`analyticsevent\` WHERE name='purchase' AND createdAt BETWEEN ${from} AND ${to}) AS purchase`),
     prisma.$queryRaw<Array<{ stage: string; avgSeconds: unknown }>>(Prisma.sql`
       SELECT 'product_view' AS stage, AVG(TIMESTAMPDIFF(SECOND, s.firstSeenAt, f.firstAt)) AS avgSeconds
-      FROM (SELECT sessionId, MIN(createdAt) firstAt FROM AnalyticsEvent WHERE name='product_view' AND createdAt BETWEEN ${from} AND ${to} GROUP BY sessionId) f
-      JOIN AnalyticsSession s ON s.id=f.sessionId
+      FROM (SELECT sessionId, MIN(createdAt) firstAt FROM \`analyticsevent\` WHERE name='product_view' AND createdAt BETWEEN ${from} AND ${to} GROUP BY sessionId) f
+      JOIN \`analyticssession\` s ON s.id=f.sessionId
       UNION ALL
       SELECT 'add_to_cart', AVG(TIMESTAMPDIFF(SECOND, s.firstSeenAt, f.firstAt))
-      FROM (SELECT sessionId, MIN(createdAt) firstAt FROM AnalyticsEvent WHERE name='add_to_cart' AND createdAt BETWEEN ${from} AND ${to} GROUP BY sessionId) f
-      JOIN AnalyticsSession s ON s.id=f.sessionId
+      FROM (SELECT sessionId, MIN(createdAt) firstAt FROM \`analyticsevent\` WHERE name='add_to_cart' AND createdAt BETWEEN ${from} AND ${to} GROUP BY sessionId) f
+      JOIN \`analyticssession\` s ON s.id=f.sessionId
       UNION ALL
       SELECT 'begin_checkout', AVG(TIMESTAMPDIFF(SECOND, s.firstSeenAt, f.firstAt))
-      FROM (SELECT sessionId, MIN(createdAt) firstAt FROM AnalyticsEvent WHERE name='begin_checkout' AND createdAt BETWEEN ${from} AND ${to} GROUP BY sessionId) f
-      JOIN AnalyticsSession s ON s.id=f.sessionId
+      FROM (SELECT sessionId, MIN(createdAt) firstAt FROM \`analyticsevent\` WHERE name='begin_checkout' AND createdAt BETWEEN ${from} AND ${to} GROUP BY sessionId) f
+      JOIN \`analyticssession\` s ON s.id=f.sessionId
       UNION ALL
       SELECT 'payment_initiated', AVG(TIMESTAMPDIFF(SECOND, s.firstSeenAt, f.firstAt))
-      FROM (SELECT sessionId, MIN(createdAt) firstAt FROM AnalyticsEvent WHERE name='payment_initiated' AND createdAt BETWEEN ${from} AND ${to} GROUP BY sessionId) f
-      JOIN AnalyticsSession s ON s.id=f.sessionId
+      FROM (SELECT sessionId, MIN(createdAt) firstAt FROM \`analyticsevent\` WHERE name='payment_initiated' AND createdAt BETWEEN ${from} AND ${to} GROUP BY sessionId) f
+      JOIN \`analyticssession\` s ON s.id=f.sessionId
       UNION ALL
       SELECT 'purchase', AVG(TIMESTAMPDIFF(SECOND, s.firstSeenAt, f.firstAt))
-      FROM (SELECT sessionId, MIN(createdAt) firstAt FROM AnalyticsEvent WHERE name='purchase' AND createdAt BETWEEN ${from} AND ${to} GROUP BY sessionId) f
-      JOIN AnalyticsSession s ON s.id=f.sessionId`),
+      FROM (SELECT sessionId, MIN(createdAt) firstAt FROM \`analyticsevent\` WHERE name='purchase' AND createdAt BETWEEN ${from} AND ${to} GROUP BY sessionId) f
+      JOIN \`analyticssession\` s ON s.id=f.sessionId`),
     prisma.$queryRaw<Array<{ query: string; searches: unknown; zeroResults: unknown }>>(Prisma.sql`
       SELECT COALESCE(JSON_UNQUOTE(JSON_EXTRACT(metadata,'$.query')),'(بدون عبارت)') AS query,
              COUNT(*) AS searches,
              SUM(CASE WHEN CAST(JSON_UNQUOTE(JSON_EXTRACT(metadata,'$.results')) AS SIGNED)=0 THEN 1 ELSE 0 END) AS zeroResults
-      FROM AnalyticsEvent WHERE name='search' AND createdAt BETWEEN ${from} AND ${to}
+      FROM \`analyticsevent\` WHERE name='search' AND createdAt BETWEEN ${from} AND ${to}
       GROUP BY query ORDER BY searches DESC LIMIT 15`),
     prisma.$queryRaw<Array<{ searched: unknown; viewed: unknown; purchased: unknown }>>(Prisma.sql`
       SELECT COUNT(*) AS searched,
              SUM(CASE WHEN pv.sessionId IS NOT NULL THEN 1 ELSE 0 END) AS viewed,
              SUM(CASE WHEN pu.sessionId IS NOT NULL THEN 1 ELSE 0 END) AS purchased
-      FROM (SELECT DISTINCT sessionId FROM AnalyticsEvent WHERE name='search' AND createdAt BETWEEN ${from} AND ${to}) s
-      LEFT JOIN (SELECT DISTINCT sessionId FROM AnalyticsEvent WHERE name='product_view' AND createdAt BETWEEN ${from} AND ${to}) pv ON pv.sessionId=s.sessionId
-      LEFT JOIN (SELECT DISTINCT sessionId FROM AnalyticsEvent WHERE name='purchase' AND createdAt BETWEEN ${from} AND ${to}) pu ON pu.sessionId=s.sessionId`),
+      FROM (SELECT DISTINCT sessionId FROM \`analyticsevent\` WHERE name='search' AND createdAt BETWEEN ${from} AND ${to}) s
+      LEFT JOIN (SELECT DISTINCT sessionId FROM \`analyticsevent\` WHERE name='product_view' AND createdAt BETWEEN ${from} AND ${to}) pv ON pv.sessionId=s.sessionId
+      LEFT JOIN (SELECT DISTINCT sessionId FROM \`analyticsevent\` WHERE name='purchase' AND createdAt BETWEEN ${from} AND ${to}) pu ON pu.sessionId=s.sessionId`),
     prisma.$queryRaw<Array<{ source: string; medium: string; campaign: string; sessions: unknown; purchases: unknown; revenue: unknown }>>(Prisma.sql`
       SELECT COALESCE(NULLIF(s.utmSource,''),'direct') AS source,
              COALESCE(NULLIF(s.utmMedium,''),'—') AS medium,
@@ -331,8 +331,8 @@ export async function getAnalyticsDashboard(range: DateRange) {
              COUNT(DISTINCT s.id) AS sessions,
              COUNT(DISTINCT CASE WHEN e.name='purchase' THEN e.id END) AS purchases,
              CAST(COALESCE(SUM(CASE WHEN e.name='purchase' THEN CAST(JSON_UNQUOTE(JSON_EXTRACT(e.metadata,'$.revenue')) AS DECIMAL(14,2)) ELSE 0 END),0) AS SIGNED) AS revenue
-      FROM AnalyticsSession s
-      LEFT JOIN AnalyticsEvent e ON e.sessionId=s.id AND e.createdAt BETWEEN ${from} AND ${to}
+      FROM \`analyticssession\` s
+      LEFT JOIN \`analyticsevent\` e ON e.sessionId=s.id AND e.createdAt BETWEEN ${from} AND ${to}
       WHERE s.firstSeenAt BETWEEN ${from} AND ${to}
       GROUP BY source, medium, campaign ORDER BY sessions DESC LIMIT 15`),
     prisma.order.aggregate({ where: { paymentStatus: "PAID", createdAt: { gte: from, lte: to } }, _count: { _all: true }, _sum: { totalAmount: true } }),
@@ -341,12 +341,12 @@ export async function getAnalyticsDashboard(range: DateRange) {
              SUM(CASE WHEN orders >= 2 THEN 1 ELSE 0 END) AS repeatBuyers,
              SUM(orders) AS lifetimeOrders,
              CAST(SUM(revenue) AS SIGNED) AS lifetimeRevenue
-      FROM (SELECT userId, COUNT(*) AS orders, SUM(totalAmount) AS revenue FROM \`Order\`
+      FROM (SELECT userId, COUNT(*) AS orders, SUM(totalAmount) AS revenue FROM \`order\`
             WHERE paymentStatus='PAID' GROUP BY userId) t`),
     prisma.$queryRaw<Array<{ avgDays: unknown }>>(Prisma.sql`
       SELECT AVG(TIMESTAMPDIFF(DAY, u.createdAt, f.firstOrder)) AS avgDays
-      FROM User u JOIN (
-        SELECT userId, MIN(COALESCE(paidAt, createdAt)) AS firstOrder FROM \`Order\`
+      FROM \`user\` u JOIN (
+        SELECT userId, MIN(COALESCE(paidAt, createdAt)) AS firstOrder FROM \`order\`
         WHERE paymentStatus='PAID' GROUP BY userId HAVING firstOrder BETWEEN ${from} AND ${to}
       ) f ON f.userId=u.id`),
   ]);
@@ -359,7 +359,7 @@ export async function getAnalyticsDashboard(range: DateRange) {
   const bounces = await prisma.analyticsSession.count({ where: { firstSeenAt: { gte: from, lte: to }, isBounced: true } });
   const duration = await prisma.$queryRaw<Array<{ avgSeconds: unknown }>>(Prisma.sql`
     SELECT COALESCE(AVG(TIMESTAMPDIFF(SECOND, firstSeenAt, lastSeenAt)),0) AS avgSeconds
-    FROM AnalyticsSession WHERE firstSeenAt BETWEEN ${from} AND ${to}`);
+    FROM \`analyticssession\` WHERE firstSeenAt BETWEEN ${from} AND ${to}`);
   const averageSessionSeconds = num(duration[0]?.avgSeconds);
 
   const productIds = [...new Set([...productViews.map((row) => row.productId), ...purchasedProducts.map((row) => row.productId)])];
@@ -375,7 +375,7 @@ export async function getAnalyticsDashboard(range: DateRange) {
     const quantity = num(purchase?.quantity);
     return {
       id: row.productId,
-      name: nameMap.get(row.productId)?.name ?? "محصول حذف‌شده",
+      name: nameMap.get(row.productId)?.name ?? "محصول حذف شده",
       slug: nameMap.get(row.productId)?.slug ?? "",
       views,
       sessions: num(row.sessions),

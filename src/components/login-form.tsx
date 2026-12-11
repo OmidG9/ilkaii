@@ -102,7 +102,7 @@ export function LoginForm({ next }: { next?: string }) {
       <p className="mt-2 text-sm leading-6 text-ink/60">
         {step === "phone"
           ? "شماره موبایل خود را وارد کنید تا کد تأیید ارسال شود. حساب جدیدی به صورت خودکار ایجاد می‌شود."
-          : `کد ۶ رقمی ارسال‌شده به ${phone} را وارد کنید.`}
+          : `کد ۶ رقمی ارسال شده به ${phone} را وارد کنید.`}
       </p>
 
       {step === "phone" ? (

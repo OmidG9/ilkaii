@@ -77,11 +77,11 @@ export const ROLE_NAMES: Record<BuiltInRoleCode, string> = {
 
 export const ROLE_DESCRIPTIONS: Record<BuiltInRoleCode, string> = {
   SUPER_ADMIN: "دسترسی کامل به همه بخش‌ها و تنظیمات امنیتی",
-  ADMIN: "مدیریت فروشگاه بدون دسترسی به رازهای یکپارچه‌سازی و نقش‌ها",
+  ADMIN: "مدیریت فروشگاه بدون دسترسی به راز‌های یکپارچه‌سازی و نقش‌ها",
   PRODUCT_MANAGER: "محصولات، تنوع‌ها، موجودی و دسته‌بندی‌ها",
   ORDER_MANAGER: "سفارش‌ها، ارسال، مرجوعی و مشاهده مشتریان",
-  CONTENT_MANAGER: "صفحات، صفحه اصلی، بنرها، منوها، رسانه و وبلاگ",
-  MARKETING_MANAGER: "کمپین‌ها، کدهای تخفیف، سبد رهاشده و مشترکان",
+  CONTENT_MANAGER: "صفحات، صفحه اصلی، بنر‌ها، منو‌ها، رسانه و وبلاگ",
+  MARKETING_MANAGER: "کمپین‌ها، کد‌های تخفیف، سبد رها شده و مشترکان",
   ANALYST: "تحلیل رفتار مشتری و گزارش‌ها، بدون امکان تغییر داده",
   SUPPORT_AGENT: "پاسخ‌گویی به مشتریان، سفارش‌ها و مرجوعی‌ها",
   CUSTOMER: "فقط فروشگاه",
@@ -206,7 +206,7 @@ export const PERMISSION_LABELS: Record<string, string> = {
   "analytics.export": "خروجی تحلیل‌ها",
   "marketing.manage": "مدیریت بازاریابی",
   "reports.view": "مشاهده گزارش‌ها",
-  "settings.manage": "مدیریت تنظیمات و رازها",
+  "settings.manage": "مدیریت تنظیمات و راز‌ها",
   "users.manage": "مدیریت مدیران و نقش‌ها",
   "audit.view": "مشاهده گزارش اقدامات",
   "system.view": "مشاهده سلامت سیستم",

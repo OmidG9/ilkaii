@@ -3,7 +3,7 @@ import { requirePagePermission } from "@/lib/auth/session";
 import { listAdminCategories } from "@/services/admin";
 import { EntityManager, type EntityField } from "@/components/admin/entity-manager";
 
-export const metadata: Metadata = { title: "دستهبندیها — مدیریت" };
+export const metadata: Metadata = { title: "دستهبندی‌ها — مدیریت" };
 export const dynamic = "force-dynamic";
 
 export default async function AdminCategoriesPage() {
@@ -19,8 +19,8 @@ export default async function AdminCategoriesPage() {
   ];
   return (
     <div>
-      <h1 className="mb-2 text-3xl font-semibold">دستهبندیها</h1>
-      <p className="mb-8 text-sm text-ink/60">دستهبندیها را مرتب کنید. اسلاگ باید انگلیسی و یکتا باشد.</p>
+      <h1 className="mb-2 text-3xl font-semibold">دستهبندی‌ها</h1>
+      <p className="mb-8 text-sm text-ink/60">دستهبندی‌ها را مرتب کنید. اسلاگ باید انگلیسی و یکتا باشد.</p>
       <EntityManager
         endpoint="/api/admin/categories"
         fields={fields}

@@ -167,7 +167,7 @@ export async function createReview(userId: string, input: ReviewInput) {
       order: { userId, status: { in: ["DELIVERED", "SHIPPED", "PACKED"] } },
     },
   });
-  if (!purchased) throw Errors.forbidden("فقط مشتریانی که این محصول را خریداری کردهاند میتوانند نظر ثبت کنند");
+  if (!purchased) throw Errors.forbidden("فقط مشتریانی که این محصول را خریداری کردهاند می‌توانند نظر ثبت کنند");
   const review = await prisma.review.upsert({
     where: { userId_productId: { userId, productId: input.productId } },
     update: { rating: input.rating, title: input.title ?? null, comment: input.comment, isApproved: false },
@@ -231,7 +231,7 @@ export async function createReturn(userId: string, input: ReturnInput) {
     const item = orderItems.get(requested.orderItemId);
     if (!item) throw Errors.badRequest("یکی از اقلام انتخابی متعلق به این سفارش نیست");
     if (requested.quantity > item.quantity) {
-      throw Errors.badRequest(`تعداد بازگشتی «${item.productName}» بیشتر از تعداد خریداری‌شده است`);
+      throw Errors.badRequest(`تعداد بازگشتی «${item.productName}» بیشتر از تعداد خریداری شده است`);
     }
   }
 

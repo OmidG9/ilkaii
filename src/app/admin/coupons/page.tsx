@@ -5,7 +5,7 @@ import { EntityManager, type EntityField } from "@/components/admin/entity-manag
 import { formatToman } from "@/lib/money";
 import { formatNumber } from "@/lib/persian";
 
-export const metadata: Metadata = { title: "کدهای تخفیف — مدیریت" };
+export const metadata: Metadata = { title: "کد‌های تخفیف — مدیریت" };
 export const dynamic = "force-dynamic";
 
 export default async function AdminCouponsPage() {
@@ -32,8 +32,8 @@ export default async function AdminCouponsPage() {
   ];
   return (
     <div>
-      <h1 className="mb-2 text-3xl font-semibold">کدهای تخفیف</h1>
-      <p className="mb-8 text-sm text-ink/60">کدها در تسویه حساب توسط سرور اعتبارسنجی میشوند.</p>
+      <h1 className="mb-2 text-3xl font-semibold">کد‌های تخفیف</h1>
+      <p className="mb-8 text-sm text-ink/60">کد‌ها در تسویه حساب توسط سرور اعتبارسنجی می‌شوند.</p>
       <EntityManager
         endpoint="/api/admin/coupons"
         fields={fields}

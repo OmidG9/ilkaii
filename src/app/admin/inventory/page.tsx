@@ -74,12 +74,12 @@ export default async function AdminInventoryPage({ searchParams }: { searchParam
       <WarehouseTabs />
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <AdminStatCard label="واحدهای موجود" value={formatNumber(overview.units)} hint={`${formatNumber(overview.skus)} تنوع کالا`} icon={<Warehouse className="h-5 w-5" />} definition="مجموع موجودی همه تنوع‌ها در همه محصولات حذف‌نشده." />
-        <AdminStatCard label="ارزش موجودی (بهای خرید)" value={formatToman(overview.costValue)} hint="بر پایه بهای خرید ثبت‌شده" icon={<CircleDollarSign className="h-5 w-5" />} definition="جمع موجودی × بهای خرید هر تنوع. برای تنوع‌های بدون بهای خرید، صفر محاسبه می‌شود." />
+        <AdminStatCard label="واحد‌های موجود" value={formatNumber(overview.units)} hint={`${formatNumber(overview.skus)} تنوع کالا`} icon={<Warehouse className="h-5 w-5" />} definition="مجموع موجودی همه تنوع‌ها در همه محصولات حذف نشده." />
+        <AdminStatCard label="ارزش موجودی (بهای خرید)" value={formatToman(overview.costValue)} hint="بر پایه بهای خرید ثبت شده" icon={<CircleDollarSign className="h-5 w-5" />} definition="جمع موجودی × بهای خرید هر تنوع. برای تنوع‌های بدون بهای خرید، صفر محاسبه می‌شود." />
         <AdminStatCard label="ارزش فروش موجودی" value={formatToman(overview.retailValue)} hint={`حاشیه بالقوه: ${formatToman(overview.potentialMargin)}`} icon={<TrendingUp className="h-5 w-5" />} definition="جمع موجودی × قیمت فروش مؤثر (قیمت تنوع، سپس قیمت تخفیف محصول، سپس قیمت پایه)." />
         <AdminStatCard label="موجودی کم" value={formatNumber(overview.lowStock)} hint={`ناموجود: ${formatNumber(overview.outOfStock)}`} tone={overview.lowStock || overview.outOfStock ? "danger" : "success"} icon={<PackageMinus className="h-5 w-5" />} href="/admin/inventory?stock=low" definition="تنوع‌هایی که موجودی مثبت و کمتر یا مساوی آستانه هشدار خود دارند." />
         <AdminStatCard label="کالای راکد" value={formatNumber(overview.deadStock)} hint="بدون فروش در ۹۰ روز گذشته" tone={overview.deadStock ? "warning" : "success"} icon={<PackageX className="h-5 w-5" />} definition="تنوع‌های دارای موجودی که در ۹۰ روز گذشته هیچ فروشی نداشته‌اند؛ سرمایه خواب‌رفته." />
-        <AdminStatCard label="سفارش‌های خرید باز" value={formatNumber(overview.openPurchaseOrders)} hint="ثبت‌شده یا ورود بخشی" icon={<ClipboardList className="h-5 w-5" />} href="/admin/inventory/purchase-orders?status=ORDERED" />
+        <AdminStatCard label="سفارش‌های خرید باز" value={formatNumber(overview.openPurchaseOrders)} hint="ثبت شده یا ورود بخشی" icon={<ClipboardList className="h-5 w-5" />} href="/admin/inventory/purchase-orders?status=ORDERED" />
         <AdminStatCard label="انبارگردانی‌های باز" value={formatNumber(overview.pendingStocktakes)} hint="در انتظار شمارش/تکمیل" icon={<ClipboardCheck className="h-5 w-5" />} href="/admin/inventory/stocktakes" />
         <AdminStatCard label="تنوع غیرفعال" value={formatNumber(overview.unavailable)} hint="قابل فروش نیستند" definition="تنوع‌هایی که پرچم «قابل فروش» آن‌ها خاموش است." />
       </div>
@@ -87,7 +87,7 @@ export default async function AdminInventoryPage({ searchParams }: { searchParam
       <div className="grid gap-5 xl:grid-cols-2">
         <AdminChart
           title="گردش موجودی ۱۴ روز اخیر"
-          subtitle="واحدهای ورودی و خروجی ثبت‌شده در دفتر انبار"
+          subtitle="واحد‌های ورودی و خروجی ثبت شده در دفتر انبار"
           data={overview.movementTrend.map((row) => ({ label: row.day.slice(5), value: row.incoming, secondary: row.outgoing }))}
           type="bar"
           valueLabel="واحد"
@@ -96,7 +96,7 @@ export default async function AdminInventoryPage({ searchParams }: { searchParam
         />
         <AdminChart
           title="ارزش موجودی بر اساس دسته‌بندی"
-          subtitle="بر پایه بهای خرید ثبت‌شده"
+          subtitle="بر پایه بهای خرید ثبت شده"
           data={overview.valueByCategory.map((row) => ({ label: row.label, value: row.value }))}
           type="donut"
           valueLabel="تومان"
@@ -106,7 +106,7 @@ export default async function AdminInventoryPage({ searchParams }: { searchParam
       </div>
 
       <section>
-        <SectionTitle title="کالاها و موجودی" subtitle="جستجو بر اساس نام، SKU، بارکد یا قفسه؛ تنظیم مستقیم موجودی و مشخصات انبار." />
+        <SectionTitle title="کالا‌ها و موجودی" subtitle="جستجو بر اساس نام، SKU، بارکد یا قفسه؛ تنظیم مستقیم موجودی و مشخصات انبار." />
         <Card className="mb-5 p-4">
           <form method="get" className="grid items-end gap-3 md:grid-cols-[1fr_180px_160px_170px_auto]">
             <label className="space-y-1.5">
@@ -177,7 +177,7 @@ export default async function AdminInventoryPage({ searchParams }: { searchParam
         </section>
 
         <section>
-          <SectionTitle title="سرمایه خواب‌رفته" subtitle="کالاهای دارای موجودی بدون فروش در ۹۰ روز گذشته." />
+          <SectionTitle title="سرمایه خواب‌رفته" subtitle="کالا‌های دارای موجودی بدون فروش در ۹۰ روز گذشته." />
           <Card className="overflow-hidden">
             <ul className="divide-y divide-line/70">
               {deadStock.map((item) => (
@@ -188,7 +188,7 @@ export default async function AdminInventoryPage({ searchParams }: { searchParam
                   </div>
                   <div className="shrink-0 text-left">
                     <span dir="ltr" className="block text-[11px] font-semibold text-amber-700">{formatToman(item.costValue)}</span>
-                    <span className="block text-[10px] text-ink/35">{item.lastSoldAt ? `آخرین فروش ${formatJalali(item.lastSoldAt)}` : "بدون فروش ثبت‌شده"}</span>
+                    <span className="block text-[10px] text-ink/35">{item.lastSoldAt ? `آخرین فروش ${formatJalali(item.lastSoldAt)}` : "بدون فروش ثبت شده"}</span>
                   </div>
                 </li>
               ))}
@@ -199,7 +199,7 @@ export default async function AdminInventoryPage({ searchParams }: { searchParam
       </div>
 
       <section>
-        <SectionTitle title="آخرین گردش انبار" subtitle="هر ردیف یک حرکت ثبت‌شده با مانده پس از تغییر است." href="/admin/inventory/movements" linkLabel="تاریخچه کامل" />
+        <SectionTitle title="آخرین گردش انبار" subtitle="هر ردیف یک حرکت ثبت شده با مانده پس از تغییر است." href="/admin/inventory/movements" linkLabel="تاریخچه کامل" />
         <Card className="overflow-hidden">
           <div className="table-wrap">
             <table className="table-luxury">

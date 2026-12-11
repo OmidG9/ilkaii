@@ -49,7 +49,7 @@ export function StocktakeCreateForm({ categories }: { categories: CategoryOption
     <form onSubmit={submit} className="grid items-end gap-3 md:grid-cols-[200px_200px_1fr_auto]">
       <Field label="دامنه شمارش" htmlFor="st-scope">
         <Select id="st-scope" value={scope} onChange={(event) => setScope(event.target.value)}>
-          <option value="ALL">همه کالاها</option>
+          <option value="ALL">همه کالا‌ها</option>
           <option value="LOW_STOCK">فقط موجودی کم</option>
           <option value="CATEGORY">یک دسته‌بندی</option>
         </Select>
@@ -184,7 +184,7 @@ export function StocktakeActions({ stocktakeId, status }: { stocktakeId: string;
 
   const run = async (action: "complete" | "cancel") => {
     if (action === "complete" && !window.confirm("تکمیل انبارگردانی، مغایرت‌ها را روی موجودی اعمال می‌کند. ادامه می‌دهید؟")) return;
-    if (action === "cancel" && !window.confirm("انبارگردانی لغو شود؟ شمارش‌های ذخیره‌شده اعمال نمی‌شوند.")) return;
+    if (action === "cancel" && !window.confirm("انبارگردانی لغو شود؟ شمارش‌های ذخیره شده اعمال نمی‌شوند.")) return;
     setBusy(true);
     setMessage(null);
     try {

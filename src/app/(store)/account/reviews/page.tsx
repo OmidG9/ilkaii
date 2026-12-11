@@ -13,7 +13,7 @@ export default async function MyReviewsPage() {
   const reviews = await listUserReviews(user.id);
   return (
     <section>
-      <SectionTitle title="نظرات من" subtitle="نظرات پس از تأیید مدیر نمایش داده میشوند" />
+      <SectionTitle title="نظرات من" subtitle="نظرات پس از تأیید مدیر نمایش داده می‌شوند" />
       {reviews.length ? (
         <div className="space-y-4">
           {reviews.map((review) => (

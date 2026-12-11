@@ -29,7 +29,7 @@ export default async function AdminSystemPage() {
     <div className="space-y-5">
       <AdminPageHeader
         title="سلامت سیستم"
-        description="وضعیت اپلیکیشن، پایگاه داده، خطاها و ذخیره‌سازی. این صفحه هیچ کلید زیرساختی یا محتوای لاگ خام را افشا نمی‌کند."
+        description="وضعیت اپلیکیشن، پایگاه داده، خطا‌ها و ذخیره‌سازی. این صفحه هیچ کلید زیرساختی یا محتوای لاگ خام را افشا نمی‌کند."
         actions={<MaintenanceButton />}
       />
       {data.health.status !== "ok" ? <Alert tone={data.health.status === "down" ? "error" : "info"}>وضعیت سیستم: {data.health.status === "down" ? "قطع" : "کاهش کارایی"} — بررسی پایگاه داده {data.health.database.connected ? "موفق" : "ناموفق"}</Alert> : null}
@@ -38,17 +38,17 @@ export default async function AdminSystemPage() {
         <AdminStatCard label="وضعیت اپلیکیشن" value={data.health.status === "ok" ? "سالم" : data.health.status === "degraded" ? "کاهش کارایی" : "قطع"} hint={`Uptime: ${formatSeconds(data.health.app.uptimeSeconds)}`} tone={data.health.status === "ok" ? "success" : data.health.status === "degraded" ? "warning" : "danger"} />
         <AdminStatCard label="پایگاه داده" value={data.health.database.connected ? `${formatNumber(data.health.database.latencyMs ?? 0)} ms` : "قطع"} hint="تأخیر SELECT 1" tone={data.health.database.connected ? "success" : "danger"} />
         <AdminStatCard label="پرداخت‌های ناموفق ۲۴ ساعت" value={formatNumber(data.failedPayments)} tone={data.failedPayments ? "danger" : "default"} />
-        <AdminStatCard label="کارهای ناموفق" value={formatNumber(data.failedJobs)} tone={data.failedJobs ? "danger" : "default"} />
+        <AdminStatCard label="کار‌های ناموفق" value={formatNumber(data.failedJobs)} tone={data.failedJobs ? "danger" : "default"} />
         <AdminStatCard label="پیام‌های ناموفق ۲۴ ساعت" value={formatNumber(data.failedNotifications)} tone={data.failedNotifications ? "danger" : "default"} />
         <AdminStatCard label="حافظه فرایند" value={`${formatNumber(data.health.app.memoryMb)} MB`} hint={`${data.host.cpus} CPU — کل ${formatNumber(data.host.totalMemoryMb)} MB`} />
         <AdminStatCard label="ذخیره‌سازی رسانه" value={`${formatNumber(Math.round(data.storage.mediaBytes / 1024))} KB`} hint={`${formatNumber(data.storage.mediaFiles)} فایل`} />
         <AdminStatCard label="آخرین پشتیبان‌گیری" value={data.backup.lastRunAt ? formatJalali(data.backup.lastRunAt, true) : "ثبت نشده"} hint={`دوره: ${data.backup.frequency}`} />
-        <AdminStatCard label="رویدادهای تحلیلی" value={formatNumber(data.counts.analyticsEvents)} hint={`${formatNumber(data.counts.users)} کاربر — ${formatNumber(data.counts.orders)} سفارش`} />
+        <AdminStatCard label="رویداد‌های تحلیلی" value={formatNumber(data.counts.analyticsEvents)} hint={`${formatNumber(data.counts.users)} کاربر — ${formatNumber(data.counts.orders)} سفارش`} />
       </div>
 
       <div className="grid gap-5 xl:grid-cols-2">
         <section>
-          <h2 className="mb-3 text-sm font-semibold">خطاها و هشدارهای اخیر</h2>
+          <h2 className="mb-3 text-sm font-semibold">خطا‌ها و هشدار‌های اخیر</h2>
           <AdminDataTable
             rows={data.events}
             rowKey={(event) => event.id}
@@ -64,7 +64,7 @@ export default async function AdminSystemPage() {
         </section>
 
         <section>
-          <h2 className="mb-3 text-sm font-semibold">کارهای پس‌زمینه</h2>
+          <h2 className="mb-3 text-sm font-semibold">کار‌های پس‌زمینه</h2>
           <AdminDataTable
             rows={data.recentJobs}
             rowKey={(job) => job.id}
@@ -99,7 +99,7 @@ export default async function AdminSystemPage() {
       </section>
 
       <section>
-        <h2 className="mb-3 text-sm font-semibold">رویدادهای امنیتی ۲۴ ساعت</h2>
+        <h2 className="mb-3 text-sm font-semibold">رویداد‌های امنیتی ۲۴ ساعت</h2>
         <AdminDataTable
           rows={data.securityEvents}
           rowKey={(event) => event.id}
@@ -116,12 +116,12 @@ export default async function AdminSystemPage() {
       </section>
 
       <section className="admin-panel p-5">
-        <h2 className="mb-3 text-sm font-semibold">وابستگی‌ها و هشدارها</h2>
+        <h2 className="mb-3 text-sm font-semibold">وابستگی‌ها و هشدار‌ها</h2>
         <ul className="space-y-2 text-xs leading-6 text-ink/60">
           <li>Next.js {data.versions.next} — Prisma {data.versions.prisma} — Node {data.versions.node}</li>
-          <li>هشدارهای امنیتی وابستگی‌ها در مستند <code className="rounded bg-canvas px-1">docs/SECURITY_AUDIT.md</code> پیگیری می‌شوند.</li>
-          <li>محدودسازی نرخ و صف رویدادها در حافظه فرایند است؛ برای استقرار چندنمونه‌ای از Redis استفاده کنید.</li>
-          <li>ارسال پیامک/ایمیل واقعی فقط با رازهای معتبر و در محیط تولید انجام می‌شود؛ آداپتور آزمایشی در تولید مسدود است.</li>
+          <li>هشدار‌های امنیتی وابستگی‌ها در مستند <code className="rounded bg-canvas px-1">docs/SECURITY_AUDIT.md</code> پیگیری می‌شوند.</li>
+          <li>محدودسازی نرخ و صف رویداد‌ها در حافظه فرایند است؛ برای استقرار چندنمونه‌ای از Redis استفاده کنید.</li>
+          <li>ارسال پیامک/ایمیل واقعی فقط با راز‌های معتبر و در محیط تولید انجام می‌شود؛ آداپتور آزمایشی در تولید مسدود است.</li>
           <li>فایل پشتیبان را خارج از سرور نگهداری کنید؛ این پنل فقط وضعیت را نمایش می‌دهد.</li>
         </ul>
       </section>

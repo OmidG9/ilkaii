@@ -97,7 +97,7 @@ export function TrackForm() {
                 <p className="text-xs text-ink/50">{formatJalali(item.createdAt)} {item.note ? `— ${item.note}` : ""}</p>
               </li>
             ))}
-            {result.statusHistory.length === 0 ? <li className="text-sm text-ink/55">تاریخچهای ثبت نشده است.</li> : null}
+            {result.statusHistory.length === 0 ? <li className="text-sm text-ink/55">تاریخچ‌های ثبت نشده است.</li> : null}
           </ol>
           <p className="mt-6 text-xs text-ink/45">تعداد مراحل: {formatNumber(result.statusHistory.length)}</p>
         </Card>

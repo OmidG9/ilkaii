@@ -18,7 +18,7 @@ export async function registerRefund(orderId: string, input: RefundInput, actorI
   const result = await prisma.$transaction(async (tx) => {
     // Serialize refunds for the same order so two operators cannot both pass
     // the remaining-amount check and over-refund it.
-    await tx.$queryRaw`SELECT id FROM \`Order\` WHERE id = ${orderId} FOR UPDATE`;
+    await tx.$queryRaw`SELECT id FROM \`order\` WHERE id = ${orderId} FOR UPDATE`;
     const order = await tx.order.findUnique({
       where: { id: orderId },
       select: {
@@ -51,7 +51,7 @@ export async function registerRefund(orderId: string, input: RefundInput, actorI
     const payment = input.paymentId
       ? order.payments.find((row) => row.id === input.paymentId)
       : order.payments.find((row) => row.status === "PAID") ?? order.payments[0] ?? null;
-    if (input.paymentId && !payment) throw Errors.badRequest("پرداخت انتخاب‌شده متعلق به این سفارش نیست");
+    if (input.paymentId && !payment) throw Errors.badRequest("پرداخت انتخاب شده متعلق به این سفارش نیست");
 
     const refund = await tx.refund.create({
       data: {

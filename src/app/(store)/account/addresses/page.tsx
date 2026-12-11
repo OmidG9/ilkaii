@@ -4,7 +4,7 @@ import { listAddresses } from "@/services/account";
 import { AddressManager } from "@/components/address-manager";
 import { SectionTitle } from "@/components/ui/display";
 
-export const metadata: Metadata = { title: "آدرسهای من", robots: { index: false } };
+export const metadata: Metadata = { title: "آدرس‌های من", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
 export default async function AddressesPage() {
@@ -12,7 +12,7 @@ export default async function AddressesPage() {
   const addresses = await listAddresses(user.id);
   return (
     <section>
-      <SectionTitle title="آدرسهای من" subtitle="آدرسهای ذخیرهشده هنگام تسویه حساب قابل انتخاباند" />
+      <SectionTitle title="آدرس‌های من" subtitle="آدرس‌های ذخیره شده هنگام تسویه حساب قابل انتخاباند" />
       <AddressManager addresses={addresses} />
     </section>
   );

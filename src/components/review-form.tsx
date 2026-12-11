@@ -32,7 +32,7 @@ export function ReviewForm({ productId }: { productId: string }) {
         }
         throw new Error(body?.error?.message ?? "ثبت نظر ناموفق بود");
       }
-      setMessage({ text: "نظر شما ثبت شد و پس از تأیید نمایش داده میشود.", tone: "success" });
+      setMessage({ text: "نظر شما ثبت شد و پس از تأیید نمایش داده می‌شود.", tone: "success" });
       setTitle("");
       setComment("");
       router.refresh();
@@ -47,7 +47,7 @@ export function ReviewForm({ productId }: { productId: string }) {
     <Card className="p-6">
       <h2 className="mb-4 text-lg font-semibold">نظر خود را ثبت کنید</h2>
       <p className="mb-5 text-xs text-ink/55">
-        فقط مشتریانی که این محصول را خریداری کردهاند میتوانند نظر ثبت کنند.
+        فقط مشتریانی که این محصول را خریداری کردهاند می‌توانند نظر ثبت کنند.
       </p>
       <form onSubmit={submit} className="space-y-4">
         <Field label="امتیاز" htmlFor="review-rating">

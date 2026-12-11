@@ -43,7 +43,7 @@ export default async function AdminInventoryMovementsPage({ searchParams }: { se
     <div className="space-y-6">
       <AdminPageHeader
         title="تاریخچه گردش موجودی"
-        description="دفتر تغییرات انبار؛ هر ردیف شامل دلتای اعمال‌شده، مانده پس از تغییر، دلیل و سند مرجع است."
+        description="دفتر تغییرات انبار؛ هر ردیف شامل دلتای اعمال شده، مانده پس از تغییر، دلیل و سند مرجع است."
       />
       <WarehouseTabs />
 
@@ -96,13 +96,13 @@ export default async function AdminInventoryMovementsPage({ searchParams }: { se
                   <td className="max-w-64 truncate text-[11px] text-ink/55" title={movement.note ?? undefined}>{movement.note ?? "—"}</td>
                 </tr>
               ))}
-              {!result.items.length ? <tr><td colSpan={8} className="py-10 text-center text-ink/50">گردشی با این فیلترها یافت نشد.</td></tr> : null}
+              {!result.items.length ? <tr><td colSpan={8} className="py-10 text-center text-ink/50">گردشی با این فیلتر‌ها یافت نشد.</td></tr> : null}
             </tbody>
           </table>
         </div>
       </Card>
       <Pagination page={page} pageCount={result.pageCount} pathname="/admin/inventory/movements" params={{ q: q || undefined, reason, ref: referenceType || undefined }} />
-      <p className="text-[10px] text-ink/35">{formatNumber(result.total)} حرکت ثبت‌شده — «مانده» موجودی همان تنوع بلافاصله پس از اعمال تغییر است. ردیف‌های قدیمی پیش از راه‌اندازی دفتر ممکن است مانده نداشته باشند.</p>
+      <p className="text-[10px] text-ink/35">{formatNumber(result.total)} حرکت ثبت شده — «مانده» موجودی همان تنوع بلافاصله پس از اعمال تغییر است. ردیف‌های قدیمی پیش از راه‌اندازی دفتر ممکن است مانده نداشته باشند.</p>
     </div>
   );
 }

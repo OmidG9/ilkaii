@@ -137,19 +137,19 @@ export async function listInventoryVariants(params: InventoryListParams) {
              v.costPrice, v.price, v.isAvailable, v.supplierId, s.name AS supplierName,
              p.id AS productId, p.name AS productName, p.slug AS productSlug,
              p.basePrice, p.salePrice, c.name AS categoryName
-      FROM ProductVariant v
-      JOIN Product p ON p.id = v.productId
-      JOIN Category c ON c.id = p.categoryId
-      LEFT JOIN Supplier s ON s.id = v.supplierId
+      FROM \`productvariant\` v
+      JOIN \`product\` p ON p.id = v.productId
+      JOIN \`category\` c ON c.id = p.categoryId
+      LEFT JOIN \`supplier\` s ON s.id = v.supplierId
       WHERE ${where}
       ORDER BY ${order}
       LIMIT ${params.pageSize} OFFSET ${offset}
     `),
     prisma.$queryRaw<Array<{ total: unknown }>>(Prisma.sql`
       SELECT COUNT(*) AS total
-      FROM ProductVariant v
-      JOIN Product p ON p.id = v.productId
-      JOIN Category c ON c.id = p.categoryId
+      FROM \`productvariant\` v
+      JOIN \`product\` p ON p.id = v.productId
+      JOIN \`category\` c ON c.id = p.categoryId
       WHERE ${where}
     `),
   ]);
@@ -182,16 +182,16 @@ export async function getInventoryOverview() {
              COALESCE(SUM(CASE WHEN v.stock = 0 THEN 1 ELSE 0 END), 0) AS outOfStock,
              COALESCE(SUM(CASE WHEN v.stock > 0 AND v.stock <= v.lowStockThreshold THEN 1 ELSE 0 END), 0) AS lowStock,
              COALESCE(SUM(CASE WHEN v.isAvailable = 0 THEN 1 ELSE 0 END), 0) AS unavailable
-      FROM ProductVariant v
-      JOIN Product p ON p.id = v.productId
+      FROM \`productvariant\` v
+      JOIN \`product\` p ON p.id = v.productId
       WHERE p.isDeleted = 0
     `),
     prisma.$queryRaw<Array<{ total: unknown }>>(Prisma.sql`
       SELECT COUNT(*) AS total
-      FROM ProductVariant v
-      JOIN Product p ON p.id = v.productId
+      FROM \`productvariant\` v
+      JOIN \`product\` p ON p.id = v.productId
       WHERE p.isDeleted = 0 AND v.stock > 0 AND NOT EXISTS (
-        SELECT 1 FROM InventoryMovement m
+        SELECT 1 FROM \`inventorymovement\` m
         WHERE m.variantId = v.id AND m.reason = 'SALE' AND m.quantity < 0
           AND m.createdAt >= DATE_SUB(NOW(), INTERVAL 90 DAY)
       )
@@ -200,7 +200,7 @@ export async function getInventoryOverview() {
       SELECT DATE_FORMAT(createdAt, '%Y-%m-%d') AS day,
              COALESCE(SUM(CASE WHEN quantity > 0 THEN quantity ELSE 0 END), 0) AS incoming,
              COALESCE(SUM(CASE WHEN quantity < 0 THEN -quantity ELSE 0 END), 0) AS outgoing
-      FROM InventoryMovement
+      FROM \`inventorymovement\`
       WHERE createdAt >= DATE_SUB(CURDATE(), INTERVAL 13 DAY)
       GROUP BY day
       ORDER BY day ASC
@@ -209,9 +209,9 @@ export async function getInventoryOverview() {
       SELECT c.name AS label,
              COALESCE(SUM(v.stock * COALESCE(v.costPrice, 0)), 0) AS value,
              COALESCE(SUM(v.stock), 0) AS units
-      FROM ProductVariant v
-      JOIN Product p ON p.id = v.productId
-      JOIN Category c ON c.id = p.categoryId
+      FROM \`productvariant\` v
+      JOIN \`product\` p ON p.id = v.productId
+      JOIN \`category\` c ON c.id = p.categoryId
       WHERE p.isDeleted = 0
       GROUP BY c.id, c.name
       ORDER BY value DESC
@@ -254,8 +254,8 @@ export async function getInventoryValueSummary() {
            COALESCE(SUM(v.stock * COALESCE(v.price, p.salePrice, p.basePrice)), 0) AS retailValue,
            COALESCE(SUM(v.stock), 0) AS units,
            COUNT(*) AS skus
-    FROM ProductVariant v
-    JOIN Product p ON p.id = v.productId
+    FROM \`productvariant\` v
+    JOIN \`product\` p ON p.id = v.productId
     WHERE p.isDeleted = 0
   `);
   const row = rows[0];
@@ -292,12 +292,12 @@ export async function getReorderSuggestions(limit = 12): Promise<ReorderSuggesti
     SELECT v.id, v.sku, p.id AS productId, p.name AS productName, v.size, v.color,
            v.stock, v.lowStockThreshold, COALESCE(sales.qty, 0) AS sold30,
            v.supplierId, s.name AS supplierName, COALESCE(s.leadTimeDays, 14) AS leadTimeDays
-    FROM ProductVariant v
-    JOIN Product p ON p.id = v.productId
-    LEFT JOIN Supplier s ON s.id = v.supplierId
+    FROM \`productvariant\` v
+    JOIN \`product\` p ON p.id = v.productId
+    LEFT JOIN \`supplier\` s ON s.id = v.supplierId
     LEFT JOIN (
       SELECT variantId, SUM(-quantity) AS qty
-      FROM InventoryMovement
+      FROM \`inventorymovement\`
       WHERE reason = 'SALE' AND quantity < 0 AND createdAt >= DATE_SUB(NOW(), INTERVAL 30 DAY)
       GROUP BY variantId
     ) sales ON sales.variantId = v.id
@@ -348,12 +348,12 @@ export async function getDeadStock(limit = 8): Promise<DeadStockRow[]> {
   }>>(Prisma.sql`
     SELECT v.id, v.sku, p.id AS productId, p.name AS productName, v.stock,
            (v.stock * COALESCE(v.costPrice, 0)) AS costValue,
-           (SELECT MAX(m.createdAt) FROM InventoryMovement m
+           (SELECT MAX(m.createdAt) FROM \`inventorymovement\` m
             WHERE m.variantId = v.id AND m.reason = 'SALE' AND m.quantity < 0) AS lastSoldAt
-    FROM ProductVariant v
-    JOIN Product p ON p.id = v.productId
+    FROM \`productvariant\` v
+    JOIN \`product\` p ON p.id = v.productId
     WHERE p.isDeleted = 0 AND v.stock > 0 AND NOT EXISTS (
-      SELECT 1 FROM InventoryMovement m
+      SELECT 1 FROM \`inventorymovement\` m
       WHERE m.variantId = v.id AND m.reason = 'SALE' AND m.quantity < 0
         AND m.createdAt >= DATE_SUB(NOW(), INTERVAL 90 DAY)
     )
@@ -416,7 +416,7 @@ export async function bulkAdjustStock(input: InventoryBulkInput, actorId: string
     where: { id: { in: input.ids }, product: { isDeleted: false } },
     select: { id: true, sku: true, stock: true, productId: true },
   });
-  if (variants.length !== input.ids.length) throw Errors.badRequest("برخی تنوع‌های انتخاب‌شده یافت نشدند");
+  if (variants.length !== input.ids.length) throw Errors.badRequest("برخی تنوع‌های انتخاب شده یافت نشدند");
   const result = await prisma.$transaction(async (tx) => {
     const productIds = new Set<string>();
     let updated = 0;
@@ -601,7 +601,7 @@ async function assertVariantsExist(items: Array<{ variantId: string }>) {
     where: { id: { in: ids }, product: { isDeleted: false } },
     select: { id: true },
   });
-  if (variants.length !== ids.length) throw Errors.badRequest("برخی تنوع‌های انتخاب‌شده یافت نشدند");
+  if (variants.length !== ids.length) throw Errors.badRequest("برخی تنوع‌های انتخاب شده یافت نشدند");
 }
 
 export async function createPurchaseOrder(input: PurchaseOrderInput, actorId: string) {
@@ -694,7 +694,7 @@ export async function setPurchaseOrderStatus(id: string, input: PurchaseOrderSta
   }
   if (input.status === "CANCELLED") {
     if (!["DRAFT", "ORDERED"].includes(existing.status)) throw Errors.conflict("این سفارش خرید قابل لغو نیست");
-    if (existing.items.some((item) => item.receivedQuantity > 0)) throw Errors.conflict("سفارش دارای کالای دریافت‌شده قابل لغو نیست");
+    if (existing.items.some((item) => item.receivedQuantity > 0)) throw Errors.conflict("سفارش دارای کالای دریافت شده قابل لغو نیست");
   }
   const updated = await prisma.purchaseOrder.update({
     where: { id },
@@ -828,8 +828,8 @@ export async function createStocktake(input: StocktakeCreateInput, actorId: stri
   if (input.scope === "CATEGORY" && input.categoryId) conditions.push(Prisma.sql`p.categoryId = ${input.categoryId}`);
   const variants = await prisma.$queryRaw<Array<{ id: string; stock: unknown }>>(Prisma.sql`
     SELECT v.id, v.stock
-    FROM ProductVariant v
-    JOIN Product p ON p.id = v.productId
+    FROM \`productvariant\` v
+    JOIN \`product\` p ON p.id = v.productId
     WHERE ${Prisma.join(conditions, " AND ")}
     ORDER BY p.name ASC, v.size ASC
     LIMIT 3000

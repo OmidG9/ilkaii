@@ -73,7 +73,7 @@ export default async function AccountPage() {
       </section>
 
       <section>
-        <SectionTitle title="مرجوعی و بازگشت" subtitle="اگر کالای خریداری‌شده را می‌خواهید برگردانید، از اینجا شروع کنید." />
+        <SectionTitle title="مرجوعی و بازگشت" subtitle="اگر کالای خریداری شده را می‌خواهید برگردانید، از اینجا شروع کنید." />
         <div className="surface-card flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-4">
             <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
@@ -82,7 +82,7 @@ export default async function AccountPage() {
             <div>
               <p className="text-sm font-semibold">درخواست بازگشت کالا</p>
               <p className="mt-1 max-w-xl text-xs leading-6 text-ink/55">
-                سفارش ارسال‌شده یا تحویل‌شده را انتخاب کنید، اقلام و تعداد را مشخص کنید و درخواست را ثبت کنید. وضعیت بررسی
+                سفارش ارسال شده یا تحویل شده را انتخاب کنید، اقلام و تعداد را مشخص کنید و درخواست را ثبت کنید. وضعیت بررسی
                 در همین بخش قابل پیگیری است.
               </p>
             </div>

@@ -20,7 +20,7 @@ const DEFAULT_LINKS: StoreMenuItem[] = [
     item("shop-new", "/new-arrivals", "تازه‌ها"),
     item("shop-sale", "/sale", "حراج فصل"),
     item("shop-collections", "/collections", "کالکشن‌ها"),
-    item("shop-brands", "/brands", "برندها"),
+    item("shop-brands", "/brands", "برند‌ها"),
   ]),
   item("lookbook", "/lookbook", "لوک‌بوک"),
   item("journal", "/blog", "ژورنال"),

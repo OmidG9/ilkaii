@@ -38,7 +38,7 @@ export default async function BrandPage({ params }: Props) {
       <div className="container-luxury pt-6">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-5 text-[11px] text-ink/45">
           <Link href="/brands" className="inline-flex items-center gap-2 hover:text-primary">
-            <ArrowRight className="h-3.5 w-3.5" /> همهٔ برندها
+            <ArrowRight className="h-3.5 w-3.5" /> همهٔ برند‌ها
           </Link>
           <span>MAKER PROFILE</span>
         </div>
@@ -52,7 +52,7 @@ export default async function BrandPage({ params }: Props) {
               <p className="eyebrow">SELECTED MAKER</p>
               <h1 className="mt-5 text-balance text-5xl font-semibold leading-[1.05] sm:text-7xl">{brand.name}</h1>
               <p className="mt-6 max-w-xl text-sm leading-8 text-ink/55">
-                {brand.description ?? "این برند با تمرکز بر کیفیت پارچه و فرم‌های ماندگار انتخاب شده است. قطعه‌های آن در فروشگاه ilkaii و با همان استانداردهای کیفیت عرضه می‌شوند."}
+                {brand.description ?? "این برند با تمرکز بر کیفیت پارچه و فرم‌های ماندگار انتخاب شده است. قطعه‌های آن در فروشگاه ilkaii و با همان استاندارد‌های کیفیت عرضه می‌شوند."}
               </p>
               <div className="mt-8 flex flex-wrap gap-2">
                 <span className="rounded-full border border-line bg-canvas px-4 py-2 text-[11px] text-ink/55">پارچهٔ منتخب</span>
@@ -91,7 +91,7 @@ export default async function BrandPage({ params }: Props) {
 
       {others.length ? (
         <section className="container-luxury mt-24">
-          <EditorialSectionTitle index="OTHER MAKERS" title="برندهای دیگر" href="/brands" linkLabel="همهٔ برندها" />
+          <EditorialSectionTitle index="OTHER MAKERS" title="برند‌های دیگر" href="/brands" linkLabel="همهٔ برند‌ها" />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {others.map((item) => (
               <Link key={item.id} href={`/brands/${item.slug}`} className="group rounded-3xl border border-line bg-surface p-6 transition-colors hover:border-primary">

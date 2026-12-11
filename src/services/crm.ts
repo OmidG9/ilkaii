@@ -16,7 +16,7 @@ export const CUSTOMER_SEGMENTS = [
   { key: "vip", label: "مشتری VIP" },
   { key: "high-value", label: "ارزش بالا" },
   { key: "inactive", label: "غیرفعال" },
-  { key: "cart-abandoner", label: "سبد رهاشده" },
+  { key: "cart-abandoner", label: "سبد رها شده" },
   { key: "frequent-cancellations", label: "لغو مکرر" },
 ] as const;
 
@@ -134,7 +134,7 @@ export async function listCustomers(params: CustomerFilter) {
   if (params.purchaseFrom || params.purchaseTo) {
     const from = params.purchaseFrom ?? new Date(0);
     const to = params.purchaseTo ?? new Date();
-    conditions.push(Prisma.sql`EXISTS (SELECT 1 FROM \`Order\` po WHERE po.userId = u.id AND po.paymentStatus = 'PAID' AND po.createdAt BETWEEN ${from} AND ${to})`);
+    conditions.push(Prisma.sql`EXISTS (SELECT 1 FROM \`order\` po WHERE po.userId = u.id AND po.paymentStatus = 'PAID' AND po.createdAt BETWEEN ${from} AND ${to})`);
   }
 
   const having: Prisma.Sql[] = [];
@@ -161,8 +161,8 @@ export async function listCustomers(params: CustomerFilter) {
            COUNT(DISTINCT CASE WHEN o.status='CANCELLED' THEN o.id END) AS cancelledOrders,
            CAST(COALESCE(SUM(CASE WHEN o.paymentStatus='PAID' THEN o.totalAmount ELSE 0 END),0) AS SIGNED) AS spent,
            MAX(CASE WHEN o.paymentStatus='PAID' THEN o.createdAt END) AS lastPurchase,
-           (SELECT COUNT(*) FROM CartItem ci JOIN Cart c ON c.id=ci.cartId WHERE c.userId=u.id) AS cartItems
-    FROM \`User\` u LEFT JOIN \`Order\` o ON o.userId=u.id
+           (SELECT COUNT(*) FROM \`cartitem\` ci JOIN \`cart\` c ON c.id=ci.cartId WHERE c.userId=u.id) AS cartItems
+    FROM \`user\` u LEFT JOIN \`order\` o ON o.userId=u.id
     WHERE ${where}
     GROUP BY u.id, u.phone, u.firstName, u.lastName, u.email, u.isActive, u.role, u.createdAt, u.lastActivityAt, u.lastLogin
     ${havingSql}
@@ -177,8 +177,8 @@ export async function listCustomers(params: CustomerFilter) {
              COUNT(DISTINCT CASE WHEN o.status='CANCELLED' THEN o.id END) AS cancelledOrders,
              CAST(COALESCE(SUM(CASE WHEN o.paymentStatus='PAID' THEN o.totalAmount ELSE 0 END),0) AS SIGNED) AS spent,
              MAX(CASE WHEN o.paymentStatus='PAID' THEN o.createdAt END) AS lastPurchase,
-             (SELECT COUNT(*) FROM CartItem ci JOIN Cart c ON c.id=ci.cartId WHERE c.userId=u.id) AS cartItems
-      FROM \`User\` u LEFT JOIN \`Order\` o ON o.userId=u.id
+             (SELECT COUNT(*) FROM \`cartitem\` ci JOIN \`cart\` c ON c.id=ci.cartId WHERE c.userId=u.id) AS cartItems
+      FROM \`user\` u LEFT JOIN \`order\` o ON o.userId=u.id
       WHERE ${where}
       GROUP BY u.id, u.phone, u.firstName, u.lastName, u.email, u.isActive, u.role, u.createdAt, u.lastActivityAt, u.lastLogin
       ${havingSql}

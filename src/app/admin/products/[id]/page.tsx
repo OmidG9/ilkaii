@@ -90,7 +90,7 @@ export default async function AdminProductDetailPage({ params, searchParams }: P
       />
 
       <section>
-        <SectionTitle title="تنوعها" subtitle="برای هر سایز/رنگ یک تنوع تعریف کنید. موجودی توسط تنوعها کنترل میشود." />
+        <SectionTitle title="تنوع‌ها" subtitle="برای هر سایز/رنگ یک تنوع تعریف کنید. موجودی توسط تنوع‌ها کنترل می‌شود." />
         <EntityManager
           endpoint={`/api/admin/products/${product.id}/variants`}
           fields={variantFields}

@@ -225,7 +225,7 @@ export function CheckoutForm({ cart, addresses, phone, shipping, couponEnabled }
           {addresses.length ? (
             <div className="mb-5 flex gap-2">
               <Button type="button" variant={addressMode === "saved" ? "primary" : "outline"} onClick={() => setAddressMode("saved")}>
-                آدرس‌های ذخیره‌شده
+                آدرس‌های ذخیره شده
               </Button>
               <Button type="button" variant={addressMode === "new" ? "primary" : "outline"} onClick={() => setAddressMode("new")}>
                 آدرس جدید
@@ -275,7 +275,7 @@ export function CheckoutForm({ cart, addresses, phone, shipping, couponEnabled }
           <div className="mb-5 flex items-center justify-between gap-3">
             <div>
               <h2 className="text-lg font-semibold">روش ارسال</h2>
-              <p className="mt-1 text-xs text-ink/45">زمان تقریبی بر اساس روزهای کاری است.</p>
+              <p className="mt-1 text-xs text-ink/45">زمان تقریبی بر اساس روز‌های کاری است.</p>
             </div>
             <span className="text-[10px] tracking-[0.2em] text-ink/35">۰۲ / SHIPPING</span>
           </div>
@@ -403,7 +403,7 @@ export function CheckoutForm({ cart, addresses, phone, shipping, couponEnabled }
           ))}
         </div>
         <dl className="space-y-3 border-t border-line pt-4 text-sm">
-          <div className="flex justify-between"><dt className="text-ink/60">جمع کالاها</dt><dd dir="ltr">{formatToman(cart.subtotal)}</dd></div>
+          <div className="flex justify-between"><dt className="text-ink/60">جمع کالا‌ها</dt><dd dir="ltr">{formatToman(cart.subtotal)}</dd></div>
           <div className="flex justify-between gap-3">
             <dt className="text-ink/60">ارسال — {selectedShipping?.title ?? "پست پیشتاز"}</dt>
             <dd className="text-left">{shippingMethod === "ALOPEYK" ? "نرخ روز" : shippingCost === 0 ? "رایگان" : formatToman(shippingCost)}</dd>

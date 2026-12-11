@@ -15,7 +15,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
   return (
     <ProductListing
       title="همه محصولات"
-      subtitle="با فیلترها، استایلی را که می‌خواهید پیدا کنید"
+      subtitle="با فیلتر‌ها، استایلی را که می‌خواهید پیدا کنید"
       pathname="/shop"
       searchParams={params}
       header={<ShopMasthead categories={categories} />}

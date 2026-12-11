@@ -21,7 +21,7 @@ export default async function NewStocktakePage() {
     <div className="space-y-6">
       <AdminPageHeader
         title="انبارگردانی جدید"
-        description="در زمان شروع، موجودی سیستم همه تنوع‌های دامنه انتخاب‌شده ثبت می‌شود. سپس شمارش فیزیکی را وارد و در پایان تأیید کنید."
+        description="در زمان شروع، موجودی سیستم همه تنوع‌های دامنه انتخاب شده ثبت می‌شود. سپس شمارش فیزیکی را وارد و در پایان تأیید کنید."
       />
       <WarehouseTabs />
       <Card className="p-5">
@@ -30,7 +30,7 @@ export default async function NewStocktakePage() {
       <div className="admin-panel p-5 text-xs leading-6 text-ink/55">
         <p className="font-medium text-ink/75">نکته‌های عملیاتی</p>
         <ul className="mt-2 list-inside list-disc space-y-1">
-          <li>برای شمارش سریع‌تر، دامنه را به یک دسته‌بندی یا فقط کالاهای کم‌موجود محدود کنید.</li>
+          <li>برای شمارش سریع‌تر، دامنه را به یک دسته‌بندی یا فقط کالا‌های کم‌موجود محدود کنید.</li>
           <li>هر تنوع فقط یک بار در هر انبارگردانی ثبت می‌شود و شمارش‌ها تا تأیید نهایی موجودی را تغییر نمی‌دهند.</li>
           <li>در زمان تأیید، مغایرت به‌صورت «شمارش منهای موجودی سیستم» اعمال می‌شود؛ فروش‌های هم‌زمان حفظ می‌شوند.</li>
         </ul>

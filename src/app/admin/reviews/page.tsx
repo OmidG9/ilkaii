@@ -22,7 +22,7 @@ export default async function AdminReviewsPage() {
   return (
     <div>
       <h1 className="mb-2 text-3xl font-semibold">نظرات مشتریان</h1>
-      <p className="mb-8 text-sm text-ink/60">نظرات تنها پس از تأیید در صفحه محصول نمایش داده میشوند. میانگین امتیاز به صورت خودکار بهروز میشود.</p>
+      <p className="mb-8 text-sm text-ink/60">نظرات تنها پس از تأیید در صفحه محصول نمایش داده می‌شوند. میانگین امتیاز به صورت خودکار به‌روز می‌شود.</p>
       <EntityManager
         endpoint="/api/admin/reviews"
         fields={fields}

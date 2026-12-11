@@ -372,7 +372,7 @@ export async function deleteVariant(productId: string, variantId: string) {
   const purchaseOrders = await prisma.purchaseOrderItem.count({ where: { variantId } });
   const stocktakes = await prisma.stocktakeItem.count({ where: { variantId } });
   if (count || orders || purchaseOrders || stocktakes) {
-    throw Errors.conflict("این تنوع در سفارش‌ها، سبدها یا اسناد انبار استفاده شده است");
+    throw Errors.conflict("این تنوع در سفارش‌ها، سبد‌ها یا اسناد انبار استفاده شده است");
   }
   await prisma.$transaction(async (tx) => {
     await tx.productVariant.deleteMany({ where: { id: variantId, productId } });
@@ -411,7 +411,7 @@ export async function adjustStock(input: {
   note?: string;
   userId?: string;
 }) {
-  if (input.quantity === 0) throw Errors.badRequest("مقدار تغییر موجودی نمیتواند صفر باشد");
+  if (input.quantity === 0) throw Errors.badRequest("مقدار تغییر موجودی نمی‌تواند صفر باشد");
   if (input.reason === "DAMAGE" && input.quantity > 0) throw Errors.badRequest("برای ثبت ضایعات، موجودی باید کاهش یابد");
   await prisma.$transaction(async (tx) => {
     const variant = await tx.productVariant.findUnique({
@@ -420,7 +420,7 @@ export async function adjustStock(input: {
     });
     if (!variant) throw Errors.notFound("تنوع یافت نشد");
     const next = variant.stock + input.quantity;
-    if (next < 0) throw Errors.conflict("موجودی نمیتواند منفی شود");
+    if (next < 0) throw Errors.conflict("موجودی نمی‌تواند منفی شود");
     const updated = await tx.productVariant.updateMany({
       where: { id: input.variantId, stock: variant.stock },
       data: { stock: next },
@@ -455,7 +455,7 @@ export async function recalcProductStock(
 
 export async function lowStockVariants() {
   const ids = await prisma.$queryRaw<Array<{ id: string }>>`
-    SELECT v.id FROM ProductVariant v JOIN Product p ON p.id = v.productId
+    SELECT v.id FROM \`productvariant\` v JOIN \`product\` p ON p.id = v.productId
     WHERE v.isAvailable = 1 AND v.stock <= v.lowStockThreshold AND p.isDeleted = 0
     ORDER BY v.stock ASC LIMIT 50`;
   if (!ids.length) return [];
@@ -468,7 +468,7 @@ export async function lowStockVariants() {
 
 export async function countLowStockVariants(): Promise<number> {
   const rows = await prisma.$queryRaw<Array<{ total: unknown }>>`
-    SELECT COUNT(*) AS total FROM ProductVariant v JOIN Product p ON p.id = v.productId
+    SELECT COUNT(*) AS total FROM \`productvariant\` v JOIN \`product\` p ON p.id = v.productId
     WHERE v.isAvailable = 1 AND v.stock <= v.lowStockThreshold AND p.isDeleted = 0`;
   return Number(rows[0]?.total ?? 0);
 }

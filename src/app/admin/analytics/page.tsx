@@ -33,7 +33,7 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
     <div className="space-y-6">
       <AdminPageHeader
         title="تحلیل رفتار"
-        description="داده‌های رفتاری از نسخه اول جمع‌آوری می‌شوند. همه اعداد از رویدادهای واقعی و سفارش‌ها محاسبه شده‌اند؛ معیارهای نیازمند داده بیشتر با «—» نمایش داده می‌شوند."
+        description="داده‌های رفتاری از نسخه اول جمع‌آوری می‌شوند. همه اعداد از رویداد‌های واقعی و سفارش‌ها محاسبه شده‌اند؛ معیار‌های نیازمند داده بیشتر با «—» نمایش داده می‌شوند."
         actions={<AdminDateRangePicker />}
       />
       <p className="-mt-3 text-[11px] text-ink/40">
@@ -50,7 +50,7 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
         <AdminStatCard label="نرخ افزودن به سبد" value={percent(data.products.addToCartRate)} hint="از نشست‌های دارای مشاهده محصول" />
         <AdminStatCard label="رهاشدگی محصول" value={percent(data.products.abandonmentRate)} hint="مشاهده محصول بدون افزودن به سبد" tone={data.products.abandonmentRate && data.products.abandonmentRate > 70 ? "warning" : "default"} />
         <AdminStatCard label="نرخ خرید مجدد" value={percent(data.behavior.repeatRate)} hint={`${formatNumber(data.behavior.repeatBuyers)} خریدار تکراری`} />
-        <AdminStatCard label="میانگین زمان تا اولین خرید" value={data.behavior.averageDaysToFirstPurchase === null ? "—" : `${formatNumber(data.behavior.averageDaysToFirstPurchase)} روز`} hint="مشتریان جدید با خرید در بازه" definition="از تاریخ عضویت تا اولین سفارش پرداخت‌شده." />
+        <AdminStatCard label="میانگین زمان تا اولین خرید" value={data.behavior.averageDaysToFirstPurchase === null ? "—" : `${formatNumber(data.behavior.averageDaysToFirstPurchase)} روز`} hint="مشتریان جدید با خرید در بازه" definition="از تاریخ عضویت تا اولین سفارش پرداخت شده." />
       </div>
 
       {!hasTraffic ? (
@@ -61,7 +61,7 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
 
       <div className="grid gap-5 xl:grid-cols-2">
         <AdminChart title="منابع ترافیک" subtitle="نشست‌ها بر اساس UTM یا ورود مستقیم" data={data.traffic.sources.map((row) => ({ label: row.label, value: row.value }))} type="donut" valueLabel="نشست" />
-        <AdminChart title="توزیع دستگاه" subtitle="نشست‌های یکتای ثبت‌شده" data={data.traffic.devices.map((row) => ({ label: row.label === "mobile" ? "موبایل" : row.label === "tablet" ? "تبلت" : "دسکتاپ", value: row.value }))} type="donut" valueLabel="نشست" />
+        <AdminChart title="توزیع دستگاه" subtitle="نشست‌های یکتای ثبت شده" data={data.traffic.devices.map((row) => ({ label: row.label === "mobile" ? "موبایل" : row.label === "tablet" ? "تبلت" : "دسکتاپ", value: row.value }))} type="donut" valueLabel="نشست" />
         <AdminChart title="صفحات ورودی" subtitle="Landing pages" data={data.traffic.landingPages} type="bar" valueLabel="نشست" />
         <AdminChart title="صفحات خروجی" subtitle="Exit pages" data={data.traffic.exitPages} type="bar" valueLabel="نشست" />
       </div>
@@ -111,13 +111,13 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
       </section>
 
       <div className="grid gap-5 xl:grid-cols-2">
-        <AdminChart title="توزیع انتخاب سایز" subtitle="رویدادهای variant_selected" data={data.products.sizeDistribution} type="bar" valueLabel="انتخاب" />
-        <AdminChart title="توزیع انتخاب رنگ" subtitle="رویدادهای variant_selected" data={data.products.colorDistribution} type="bar" valueLabel="انتخاب" />
+        <AdminChart title="توزیع انتخاب سایز" subtitle="رویداد‌های variant_selected" data={data.products.sizeDistribution} type="bar" valueLabel="انتخاب" />
+        <AdminChart title="توزیع انتخاب رنگ" subtitle="رویداد‌های variant_selected" data={data.products.colorDistribution} type="bar" valueLabel="انتخاب" />
       </div>
 
       <div className="grid gap-5 xl:grid-cols-2">
         <section className="admin-panel p-5">
-          <h2 className="mb-3 text-sm font-semibold">جستجوها</h2>
+          <h2 className="mb-3 text-sm font-semibold">جستجو‌ها</h2>
           <AdminDataTable
             rows={data.search.keywords}
             rowKey={(row) => row.label}
@@ -155,7 +155,7 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-xl bg-canvas p-4"><p className="text-[11px] text-ink/45">خریداران (کل تاریخچه)</p><p className="mt-1 text-lg font-semibold">{formatNumber(data.behavior.buyers)}</p></div>
           <div className="rounded-xl bg-canvas p-4"><p className="text-[11px] text-ink/45">فراوانی خرید</p><p className="mt-1 text-lg font-semibold">{data.behavior.purchaseFrequency === null ? "—" : formatNumber(Math.round(data.behavior.purchaseFrequency * 10) / 10)}</p></div>
-          <div className="rounded-xl bg-canvas p-4"><p className="text-[11px] text-ink/45">ارزش عمر مشتری (CLV)</p><p className="mt-1 text-lg font-semibold">{data.behavior.averageLifetimeValue === null ? "—" : formatToman(data.behavior.averageLifetimeValue)}</p><p className="mt-1 text-[9px] text-ink/40">{data.behavior.lifetimeValueConfidence === "observed" ? "مشاهده‌شده" : "داده کافی نیست (کمتر از ۲۰ خریدار)"}</p></div>
+          <div className="rounded-xl bg-canvas p-4"><p className="text-[11px] text-ink/45">ارزش عمر مشتری (CLV)</p><p className="mt-1 text-lg font-semibold">{data.behavior.averageLifetimeValue === null ? "—" : formatToman(data.behavior.averageLifetimeValue)}</p><p className="mt-1 text-[9px] text-ink/40">{data.behavior.lifetimeValueConfidence === "observed" ? "مشاهده شده" : "داده کافی نیست (کمتر از ۲۰ خریدار)"}</p></div>
           <div className="rounded-xl bg-canvas p-4"><p className="text-[11px] text-ink/45">سفارش‌های بازه</p><p className="mt-1 text-lg font-semibold">{formatNumber(data.behavior.orders)}</p><p className="mt-1 text-[9px] text-ink/40">{formatToman(data.behavior.revenue)}</p></div>
         </div>
       </section>
@@ -173,7 +173,7 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
       ) : null}
 
       <p className="text-[10px] leading-5 text-ink/35">
-        فرمول‌ها: نرخ تبدیل = سفارش پرداخت‌شده ÷ نشست. نرخ افزودن به سبد = نشست‌های دارای افزودن به سبد ÷ نشست‌های دارای مشاهده محصول. قیف بر اساس نشست‌های یکتاست و رویدادهای تکراری حذف می‌شوند. درآمد کمپین فقط از رویداد خرید همان نشست محاسبه می‌شود و ممکن است با گزارش مالی سفارش‌ها تفاوت جزئی داشته باشد.
+        فرمول‌ها: نرخ تبدیل = سفارش پرداخت شده ÷ نشست. نرخ افزودن به سبد = نشست‌های دارای افزودن به سبد ÷ نشست‌های دارای مشاهده محصول. قیف بر اساس نشست‌های یکتاست و رویداد‌های تکراری حذف می‌شوند. درآمد کمپین فقط از رویداد خرید همان نشست محاسبه می‌شود و ممکن است با گزارش مالی سفارش‌ها تفاوت جزئی داشته باشد.
       </p>
     </div>
   );

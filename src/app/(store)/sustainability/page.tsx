@@ -94,7 +94,7 @@ export default function SustainabilityPage() {
       <section className="container-luxury mt-24 grid gap-8 lg:grid-cols-2">
         <div className="rounded-[32px] border border-line bg-surface p-8">
           <p className="eyebrow">WHAT WE DON&apos;T DO</p>
-          <h2 className="mt-4 text-2xl font-semibold">چیزهایی که عمداً انجام نمی‌دهیم</h2>
+          <h2 className="mt-4 text-2xl font-semibold">چیز‌هایی که عمداً انجام نمی‌دهیم</h2>
           <ul className="mt-6 space-y-4 text-sm leading-7 text-ink/60">
             {[
               "تخفیف‌های مصنوعی با قیمت خط‌خوردهٔ ساختگی",

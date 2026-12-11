@@ -52,7 +52,7 @@ export async function verifyOtp(phone: string, otp: string, ip: string) {
     throw Errors.badRequest("کد تأیید نامعتبر یا منقضی شده است");
   }
   if (challenge.attempts >= challenge.maxAttempts) {
-    throw Errors.tooMany("تعداد تلاشها بیش از حد مجاز است");
+    throw Errors.tooMany("تعداد تلاش‌ها بیش از حد مجاز است");
   }
 
   const matches = await compare(otp, challenge.codeHash);
@@ -76,7 +76,7 @@ export async function verifyOtp(phone: string, otp: string, ip: string) {
 
   await ensureRolesAndPermissions();
   const customerRole = await prisma.role.findUnique({ where: { code: "CUSTOMER" }, select: { id: true } });
-  if (!customerRole) throw Errors.unavailable("نقشهای سیستم مقداردهی نشدهاند");
+  if (!customerRole) throw Errors.unavailable("نقش‌های سیستم مقداردهی نشدهاند");
 
   const user = await prisma.user.upsert({
     where: { phone },

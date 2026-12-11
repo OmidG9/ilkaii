@@ -35,7 +35,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
                 <li className="flex items-center gap-3"><PackageCheck className="h-4 w-4 text-white/40" /> پیگیری سفارش‌ها و تاریخچهٔ خرید</li>
                 <li className="flex items-center gap-3"><Heart className="h-4 w-4 text-white/40" /> ذخیرهٔ قطعه‌های مورد علاقه</li>
                 <li className="flex items-center gap-3"><ShieldCheck className="h-4 w-4 text-white/40" /> نشست امن و قابل ابطال</li>
-                <li className="flex items-center gap-3"><Sparkles className="h-4 w-4 text-white/40" /> دسترسی به پیشنهادهای اعضا</li>
+                <li className="flex items-center gap-3"><Sparkles className="h-4 w-4 text-white/40" /> دسترسی به پیشنهاد‌های اعضا</li>
               </ul>
             </div>
             <div className="relative mt-10 border-t border-white/10 pt-5">

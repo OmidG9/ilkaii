@@ -45,12 +45,12 @@ export default async function AdminCustomerDetailPage({ params }: { params: Prom
       <div className="flex flex-wrap gap-1.5">
         {customer.segments.length ? customer.segments.map((segment) => <span key={segment} className="admin-chip">{segmentLabels[segment]}</span>) : <span className="admin-chip">بدون بخش</span>}
         {customer.marketingOptIn ? <span className="admin-chip">رضایت بازاریابی</span> : null}
-        {customer.isVerified ? <span className="admin-chip">موبایل تأییدشده</span> : null}
+        {customer.isVerified ? <span className="admin-chip">موبایل تأیید شده</span> : null}
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <AdminStatCard label="مجموع خرید" value={formatToman(customer.spent)} />
-        <AdminStatCard label="سفارش پرداخت‌شده" value={formatNumber(customer.paidOrders)} hint={`کل سفارش‌ها: ${formatNumber(customer.totalOrders)}`} />
+        <AdminStatCard label="سفارش پرداخت شده" value={formatNumber(customer.paidOrders)} hint={`کل سفارش‌ها: ${formatNumber(customer.totalOrders)}`} />
         <AdminStatCard label="میانگین ارزش سفارش" value={customer.averageOrderValue === null ? "—" : formatToman(customer.averageOrderValue)} />
         <AdminStatCard label="آخرین خرید" value={customer.lastPurchase ? formatJalali(customer.lastPurchase) : "—"} hint={`لغو شده: ${formatNumber(customer.cancelledOrders)}`} />
       </div>
@@ -138,12 +138,12 @@ export default async function AdminCustomerDetailPage({ params }: { params: Prom
           </section>
 
           <section className="admin-panel p-5">
-            <h2 className="mb-3 text-sm font-semibold">محصولات مشاهده‌شده</h2>
+            <h2 className="mb-3 text-sm font-semibold">محصولات مشاهده شده</h2>
             {customer.viewedProducts.length ? (
               <ul className="space-y-2 text-xs">
                 {customer.viewedProducts.map((row, index) => (
                   <li key={`${row.product?.id ?? "unknown"}-${index}`} className="flex items-center justify-between gap-2 border-b border-line/60 pb-2">
-                    <span className="truncate">{row.product?.name ?? "محصول حذف‌شده"}</span>
+                    <span className="truncate">{row.product?.name ?? "محصول حذف شده"}</span>
                     <span className="shrink-0 text-[9px] text-ink/40">{formatJalali(row.createdAt)}</span>
                   </li>
                 ))}

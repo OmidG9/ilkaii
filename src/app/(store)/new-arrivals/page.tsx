@@ -93,7 +93,7 @@ export default async function NewArrivalsPage() {
         <EditorialSectionTitle
           index="JUST LANDED"
           title="همین حالا، همین‌جا"
-          subtitle="مرتب‌شده از جدیدترین. اگر سایز شما موجود نیست، می‌توانید از صفحهٔ محصول درخواست اطلاع‌رسانی ثبت کنید."
+          subtitle="مرتب شده از جدیدترین. اگر سایز شما موجود نیست، می‌توانید از صفحهٔ محصول درخواست اطلاع‌رسانی ثبت کنید."
           href="/shop?sort=newest"
           linkLabel="همهٔ محصولات"
         />

@@ -10,8 +10,8 @@ import { formatNumber } from "@/lib/persian";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "برندها",
-  description: "برندها و همکاران طراحی ilkaii؛ انتخاب‌هایی با کیفیت و داستان مشخص.",
+  title: "برند‌ها",
+  description: "برند‌ها و همکاران طراحی ilkaii؛ انتخاب‌هایی با کیفیت و داستان مشخص.",
   alternates: { canonical: "/brands" },
 };
 
@@ -100,9 +100,9 @@ export default async function BrandsPage() {
           <div className="grid gap-8 rounded-[32px] border border-dashed border-line bg-surface p-8 text-center sm:p-14 lg:grid-cols-[1fr_auto] lg:items-center lg:text-right">
             <div>
               <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary"><Sparkles className="h-5 w-5" /></span>
-              <h2 className="mt-5 text-2xl font-semibold">به‌زودی، برندهای مهمان</h2>
+              <h2 className="mt-5 text-2xl font-semibold">به‌زودی، برند‌های مهمان</h2>
               <p className="mt-3 max-w-xl text-sm leading-7 text-ink/55">
-                در حال حاضر همهٔ قطعه‌های فروشگاه زیر نام ilkaii تولید می‌شوند. به‌زودی استودیوهای منتخب و همکاران طراحی به این صفحه اضافه می‌شوند.
+                در حال حاضر همهٔ قطعه‌های فروشگاه زیر نام ilkaii تولید می‌شوند. به‌زودی استودیو‌های منتخب و همکاران طراحی به این صفحه اضافه می‌شوند.
               </p>
             </div>
             <ButtonLink href="/collections" size="lg">دیدن کالکشن‌ها</ButtonLink>
@@ -112,9 +112,9 @@ export default async function BrandsPage() {
 
       <section className="container-luxury mt-20 grid gap-5 sm:grid-cols-3">
         {[
-          { icon: Sparkles, title: "انتخاب محدود", text: "تعداد برندها را کم نگه می‌داریم تا کیفیت قابل پیگیری بماند." },
+          { icon: Sparkles, title: "انتخاب محدود", text: "تعداد برند‌ها را کم نگه می‌داریم تا کیفیت قابل پیگیری بماند." },
           { icon: Handshake, title: "همکاری بلندمدت", text: "با سازنده‌هایی کار می‌کنیم که حاضرند دربارهٔ پارچه و فرآیند شفاف باشند." },
-          { icon: ArrowUpLeft, title: "قابل خرید", text: "همهٔ برندهای این صفحه، محصولات فعال و موجود در فروشگاه دارند." },
+          { icon: ArrowUpLeft, title: "قابل خرید", text: "همهٔ برند‌های این صفحه، محصولات فعال و موجود در فروشگاه دارند." },
         ].map(({ icon: Icon, title, text }) => (
           <div key={title} className="rounded-3xl border border-line bg-surface p-6">
             <Icon className="h-5 w-5 text-primary" />

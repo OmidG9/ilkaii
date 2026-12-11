@@ -61,7 +61,7 @@ export async function buildReport(type: ReportType, range: DateRange, group: Rep
                CAST(COALESCE(SUM(CASE WHEN o.paymentStatus IN ('PAID','REFUNDED') THEN o.totalAmount ELSE 0 END),0) AS SIGNED) AS revenue,
                CAST(COALESCE(SUM(CASE WHEN o.paymentStatus IN ('PAID','REFUNDED') THEN o.discountAmount ELSE 0 END),0) AS SIGNED) AS discounts,
                CAST(COALESCE(SUM(CASE WHEN o.paymentStatus IN ('PAID','REFUNDED') THEN o.shippingCost ELSE 0 END),0) AS SIGNED) AS shipping
-        FROM \`Order\` o WHERE o.createdAt BETWEEN ${from} AND ${to}
+        FROM \`order\` o WHERE o.createdAt BETWEEN ${from} AND ${to}
         GROUP BY period ORDER BY period ASC`);
       const previous = await prisma.order.aggregate({ where: { paymentStatus: { in: ["PAID", "REFUNDED"] }, createdAt: { gte: previousFrom, lte: previousTo } }, _sum: { totalAmount: true }, _count: { _all: true } });
       const paid = await prisma.order.aggregate({ where: { paymentStatus: { in: ["PAID", "REFUNDED"] }, createdAt: { gte: from, lte: to } }, _sum: { totalAmount: true, discountAmount: true, shippingCost: true }, _count: { _all: true } });
@@ -81,11 +81,11 @@ export async function buildReport(type: ReportType, range: DateRange, group: Rep
       }));
       return {
         title: type === "sales" ? "گزارش فروش" : "گزارش درآمد",
-        description: "فروش ناخالص = مجموع مبلغ سفارش‌های پرداخت‌شده. فروش خالص = فروش ناخالص منهای بازپرداخت‌های ثبت‌شده در بازه. تاریخ‌ها بر اساس منطقه زمانی تهران هستند.",
+        description: "فروش ناخالص = مجموع مبلغ سفارش‌های پرداخت شده. فروش خالص = فروش ناخالص منهای بازپرداخت‌های ثبت شده در بازه. تاریخ‌ها بر اساس منطقه زمانی تهران هستند.",
         columns: [
           { key: "period", label: group === "day" ? "روز" : group === "week" ? "هفته" : "ماه" },
           { key: "orders", label: "سفارش", type: "number" },
-          { key: "paidOrders", label: "پرداخت‌شده", type: "number" },
+          { key: "paidOrders", label: "پرداخت شده", type: "number" },
           { key: "revenue", label: "فروش ناخالص (تومان)", type: "toman" },
           { key: "discounts", label: "تخفیف (تومان)", type: "toman" },
           { key: "shipping", label: "هزینه ارسال (تومان)", type: "toman" },
@@ -95,7 +95,7 @@ export async function buildReport(type: ReportType, range: DateRange, group: Rep
           { label: "فروش ناخالص", value: revenue, type: "toman" },
           { label: "بازپرداخت", value: refunded, type: "toman" },
           { label: "فروش خالص", value: Math.max(0, revenue - refunded), type: "toman" },
-          { label: "سفارش پرداخت‌شده", value: num(paid._count._all), type: "number" },
+          { label: "سفارش پرداخت شده", value: num(paid._count._all), type: "number" },
           { label: "میانگین سفارش", value: num(paid._count._all) ? Math.round(revenue / num(paid._count._all)) : 0, type: "toman" },
           { label: "فروش دوره قبل", value: toToman(previous._sum.totalAmount ?? 0), type: "toman" },
         ],
@@ -107,15 +107,15 @@ export async function buildReport(type: ReportType, range: DateRange, group: Rep
                CAST(SUM(oi.quantity) AS SIGNED) AS quantity,
                CAST(SUM(oi.lineTotal) AS SIGNED) AS revenue,
                COUNT(DISTINCT o.id) AS orders
-        FROM OrderItem oi
-        JOIN \`Order\` o ON o.id=oi.orderId
-        JOIN Product p ON p.id=oi.productId
+        FROM \`orderitem\` oi
+        JOIN \`order\` o ON o.id=oi.orderId
+        JOIN \`product\` p ON p.id=oi.productId
         WHERE o.paymentStatus='PAID' AND o.createdAt BETWEEN ${from} AND ${to}
         GROUP BY p.id, p.name, p.sku ORDER BY revenue DESC LIMIT 500`);
       const resultRows = rows.map((row) => ({ name: row.name, sku: row.sku, quantity: num(row.quantity), revenue: num(row.revenue), orders: num(row.orders) }));
       return {
         title: "عملکرد محصول",
-        description: "مبلغ و تعداد اقلام فروخته‌شده در سفارش‌های پرداخت‌شده؛ بدون کسر بازپرداخت.",
+        description: "مبلغ و تعداد اقلام فروخته شده در سفارش‌های پرداخت شده؛ بدون کسر بازپرداخت.",
         columns: [
           { key: "name", label: "محصول" }, { key: "sku", label: "SKU" },
           { key: "quantity", label: "تعداد", type: "number" },
@@ -124,7 +124,7 @@ export async function buildReport(type: ReportType, range: DateRange, group: Rep
         ],
         rows: resultRows,
         summary: [
-          { label: "اقلام فروخته‌شده", value: resultRows.reduce((sum, row) => sum + row.quantity, 0), type: "number" },
+          { label: "اقلام فروخته شده", value: resultRows.reduce((sum, row) => sum + row.quantity, 0), type: "number" },
           { label: "درآمد اقلام", value: resultRows.reduce((sum, row) => sum + row.revenue, 0), type: "toman" },
         ],
       };
@@ -133,14 +133,14 @@ export async function buildReport(type: ReportType, range: DateRange, group: Rep
       const rows = await prisma.$queryRaw<Array<{ name: string; quantity: unknown; revenue: unknown; products: unknown }>>(Prisma.sql`
         SELECT c.name, CAST(SUM(oi.quantity) AS SIGNED) AS quantity, CAST(SUM(oi.lineTotal) AS SIGNED) AS revenue,
                COUNT(DISTINCT p.id) AS products
-        FROM OrderItem oi JOIN \`Order\` o ON o.id=oi.orderId
-        JOIN Product p ON p.id=oi.productId JOIN Category c ON c.id=p.categoryId
+        FROM \`orderitem\` oi JOIN \`order\` o ON o.id=oi.orderId
+        JOIN \`product\` p ON p.id=oi.productId JOIN \`category\` c ON c.id=p.categoryId
         WHERE o.paymentStatus='PAID' AND o.createdAt BETWEEN ${from} AND ${to}
         GROUP BY c.id, c.name ORDER BY revenue DESC`);
       const resultRows = rows.map((row) => ({ name: row.name, quantity: num(row.quantity), revenue: num(row.revenue), products: num(row.products) }));
       return {
         title: "عملکرد دسته‌بندی",
-        description: "فروش اقلام گروه‌بندی‌شده بر اساس دسته‌بندی محصول.",
+        description: "فروش اقلام گروه‌بندی شده بر اساس دسته‌بندی محصول.",
         columns: [
           { key: "name", label: "دسته‌بندی" }, { key: "products", label: "محصولات", type: "number" },
           { key: "quantity", label: "تعداد فروش", type: "number" }, { key: "revenue", label: "درآمد", type: "toman" },
@@ -156,7 +156,7 @@ export async function buildReport(type: ReportType, range: DateRange, group: Rep
                CAST(COALESCE(v.price, p.salePrice, p.basePrice) AS SIGNED) AS price,
                CAST(COALESCE(v.costPrice, 0) AS SIGNED) AS cost,
                v.isAvailable AS active
-        FROM ProductVariant v JOIN Product p ON p.id=v.productId
+        FROM \`productvariant\` v JOIN \`product\` p ON p.id=v.productId
         WHERE p.isDeleted=0 ORDER BY v.stock ASC LIMIT 1000`);
       const resultRows = rows.map((row) => ({
         product: row.product, sku: row.sku, variant: row.variant, stock: num(row.stock),
@@ -166,7 +166,7 @@ export async function buildReport(type: ReportType, range: DateRange, group: Rep
       }));
       return {
         title: "گزارش موجودی و ارزش انبار",
-        description: "موجودی فعلی همه تنوع‌ها؛ ارزش فروش با قیمت مؤثر و ارزش خرید با بهای خرید ثبت‌شده محاسبه می‌شود.",
+        description: "موجودی فعلی همه تنوع‌ها؛ ارزش فروش با قیمت مؤثر و ارزش خرید با بهای خرید ثبت شده محاسبه می‌شود.",
         columns: [
           { key: "product", label: "محصول" }, { key: "sku", label: "SKU" }, { key: "variant", label: "تنوع" },
           { key: "stock", label: "موجودی", type: "number" }, { key: "threshold", label: "آستانه", type: "number" },
@@ -187,13 +187,13 @@ export async function buildReport(type: ReportType, range: DateRange, group: Rep
         SELECT u.phone, CONCAT(COALESCE(u.firstName,''),' ',COALESCE(u.lastName,'')) AS name,
                COUNT(DISTINCT o.id) AS orders, CAST(COALESCE(SUM(o.totalAmount),0) AS SIGNED) AS spent,
                MAX(o.createdAt) AS lastPurchase
-        FROM \`User\` u JOIN \`Order\` o ON o.userId=u.id AND o.paymentStatus='PAID'
+        FROM \`user\` u JOIN \`order\` o ON o.userId=u.id AND o.paymentStatus='PAID'
         WHERE o.createdAt BETWEEN ${from} AND ${to}
         GROUP BY u.id, u.phone, u.firstName, u.lastName ORDER BY spent DESC LIMIT 1000`);
       const resultRows = rows.map((row) => ({ phone: row.phone, name: row.name.trim() || "بدون نام", orders: num(row.orders), spent: num(row.spent), lastPurchase: row.lastPurchase ? row.lastPurchase.toISOString() : null }));
       return {
         title: "گزارش مشتریان",
-        description: "خریداران دارای سفارش پرداخت‌شده در بازه؛ مبالغ فقط خریدهای همان بازه هستند.",
+        description: "خریداران دارای سفارش پرداخت شده در بازه؛ مبالغ فقط خرید‌های همان بازه هستند.",
         columns: [
           { key: "name", label: "مشتری" }, { key: "phone", label: "موبایل" },
           { key: "orders", label: "سفارش", type: "number" }, { key: "spent", label: "خرید", type: "toman" },
@@ -212,13 +212,13 @@ export async function buildReport(type: ReportType, range: DateRange, group: Rep
                COUNT(DISTINCT s.id) AS sessions,
                COUNT(DISTINCT CASE WHEN e.name='purchase' THEN e.id END) AS purchases,
                CAST(COALESCE(SUM(CASE WHEN e.name='purchase' THEN CAST(JSON_UNQUOTE(JSON_EXTRACT(e.metadata,'$.revenue')) AS DECIMAL(14,2)) WHEN e.name='refund' THEN -CAST(JSON_UNQUOTE(JSON_EXTRACT(e.metadata,'$.revenue')) AS DECIMAL(14,2)) ELSE 0 END),0) AS SIGNED) AS revenue
-        FROM AnalyticsSession s LEFT JOIN AnalyticsEvent e ON e.sessionId=s.id AND e.createdAt BETWEEN ${from} AND ${to}
+        FROM \`analyticssession\` s LEFT JOIN \`analyticsevent\` e ON e.sessionId=s.id AND e.createdAt BETWEEN ${from} AND ${to}
         WHERE s.firstSeenAt BETWEEN ${from} AND ${to}
         GROUP BY campaign, source ORDER BY revenue DESC`);
       const resultRows = rows.map((row) => ({ campaign: row.campaign, source: row.source, sessions: num(row.sessions), purchases: num(row.purchases), revenue: num(row.revenue), conversion: num(row.sessions) ? `${Math.round((num(row.purchases) / num(row.sessions)) * 1000) / 10}٪` : "—" }));
       return {
         title: "گزارش کمپین",
-        description: "نشست‌های UTM و خریدهای همان نشست. درآمد شامل کسر رویدادهای بازپرداخت است.",
+        description: "نشست‌های UTM و خرید‌های همان نشست. درآمد شامل کسر رویداد‌های بازپرداخت است.",
         columns: [
           { key: "campaign", label: "کمپین" }, { key: "source", label: "منبع" },
           { key: "sessions", label: "نشست", type: "number" }, { key: "purchases", label: "خرید", type: "number" },
@@ -262,7 +262,7 @@ export async function buildReport(type: ReportType, range: DateRange, group: Rep
       ].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
       return {
         title: "گزارش بازپرداخت",
-        description: "همهٔ بازپرداخت‌های تکمیل‌شده، شامل بازپرداخت‌های جزئی و مرجع بانکی.",
+        description: "همهٔ بازپرداخت‌های تکمیل شده، شامل بازپرداخت‌های جزئی و مرجع بانکی.",
         columns: [
           { key: "orderNumber", label: "سفارش" }, { key: "createdAt", label: "تاریخ", type: "date" },
           { key: "amount", label: "مبلغ", type: "toman" }, { key: "status", label: "وضعیت" },
@@ -277,12 +277,12 @@ export async function buildReport(type: ReportType, range: DateRange, group: Rep
         SELECT shippingMethod AS method, COUNT(*) AS orders,
                CAST(COALESCE(SUM(totalAmount),0) AS SIGNED) AS revenue,
                CAST(COALESCE(SUM(shippingCost),0) AS SIGNED) AS shipping
-        FROM \`Order\` WHERE paymentStatus='PAID' AND createdAt BETWEEN ${from} AND ${to}
+        FROM \`order\` WHERE paymentStatus='PAID' AND createdAt BETWEEN ${from} AND ${to}
         GROUP BY shippingMethod`);
       const resultRows = rows.map((row) => ({ method: row.method, orders: num(row.orders), revenue: num(row.revenue), shipping: num(row.shipping) }));
       return {
         title: "گزارش ارسال",
-        description: "توزیع روش‌های ارسال و هزینه دریافتی ارسال در سفارش‌های پرداخت‌شده.",
+        description: "توزیع روش‌های ارسال و هزینه دریافتی ارسال در سفارش‌های پرداخت شده.",
         columns: [
           { key: "method", label: "روش" }, { key: "orders", label: "سفارش", type: "number" },
           { key: "revenue", label: "مبلغ سفارش", type: "toman" }, { key: "shipping", label: "هزینه ارسال", type: "toman" },
@@ -299,7 +299,7 @@ export async function buildReport(type: ReportType, range: DateRange, group: Rep
                CAST(SUM(revenue) AS SIGNED) AS revenue
         FROM (
           SELECT userId, MIN(createdAt) AS firstOrder, COUNT(*) AS orders, SUM(totalAmount) AS revenue
-          FROM \`Order\` WHERE paymentStatus='PAID' GROUP BY userId
+          FROM \`order\` WHERE paymentStatus='PAID' GROUP BY userId
         ) t GROUP BY cohort ORDER BY cohort DESC LIMIT 24`);
       const resultRows = rows.map((row) => ({
         cohort: row.cohort, customers: num(row.customers), repeatCustomers: num(row.repeatCustomers),
@@ -308,7 +308,7 @@ export async function buildReport(type: ReportType, range: DateRange, group: Rep
       }));
       return {
         title: "ماندگاری مشتری",
-        description: "گروه‌بندی بر اساس ماه اولین خرید؛ خرید مجدد یعنی داشتن حداقل دو سفارش پرداخت‌شده در کل تاریخچه.",
+        description: "گروه‌بندی بر اساس ماه اولین خرید؛ خرید مجدد یعنی داشتن حداقل دو سفارش پرداخت شده در کل تاریخچه.",
         columns: [
           { key: "cohort", label: "گروه (ماه)" }, { key: "customers", label: "مشتریان", type: "number" },
           { key: "repeatCustomers", label: "خرید مجدد", type: "number" }, { key: "repeatRate", label: "نرخ خرید مجدد" },

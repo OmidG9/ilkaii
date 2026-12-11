@@ -15,12 +15,12 @@ export default async function AdminMarketingPage() {
   const [stats, performance] = await Promise.all([marketingStats(), campaignPerformance()]);
   return (
     <div className="space-y-6">
-      <AdminPageHeader title="مرکز بازاریابی" description="کمپین‌ها، خبرنامه، سبدهای رهاشده و عملکرد UTM. ارسال تبلیغاتی تنها با رضایت ثبت‌شده انجام می‌شود." />
+      <AdminPageHeader title="مرکز بازاریابی" description="کمپین‌ها، خبرنامه، سبد‌های رها شده و عملکرد UTM. ارسال تبلیغاتی تنها با رضایت ثبت شده انجام می‌شود." />
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <AdminStatCard label="کمپین‌ها" value={formatNumber(stats.campaigns)} hint={`فعال: ${formatNumber(stats.active)}`} icon={<Megaphone className="h-5 w-5" />} href="/admin/marketing/campaigns" />
         <AdminStatCard label="مشترکان خبرنامه" value={formatNumber(stats.subscribers)} hint={`فعال: ${formatNumber(stats.activeSubscribers)}`} icon={<Mail className="h-5 w-5" />} href="/admin/marketing/subscribers" />
-        <AdminStatCard label="سبدهای رهاشده" value={formatNumber(stats.abandonedCarts)} hint={formatToman(stats.abandonedCartValue)} icon={<ShoppingCart className="h-5 w-5" />} href="/admin/marketing/abandoned-carts" />
-        <AdminStatCard label="کدهای تخفیف" value="مدیریت" icon={<TicketPercent className="h-5 w-5" />} href="/admin/coupons" />
+        <AdminStatCard label="سبد‌های رها شده" value={formatNumber(stats.abandonedCarts)} hint={formatToman(stats.abandonedCartValue)} icon={<ShoppingCart className="h-5 w-5" />} href="/admin/marketing/abandoned-carts" />
+        <AdminStatCard label="کد‌های تخفیف" value="مدیریت" icon={<TicketPercent className="h-5 w-5" />} href="/admin/coupons" />
       </div>
 
       <section className="admin-panel p-5">
@@ -52,8 +52,8 @@ export default async function AdminMarketingPage() {
         {[
           { href: "/admin/marketing/campaigns", label: "کمپین جدید", icon: Send },
           { href: "/admin/marketing/subscribers", label: "مدیریت خبرنامه", icon: Users },
-          { href: "/admin/marketing/abandoned-carts", label: "سبدهای رهاشده", icon: ShoppingCart },
-          { href: "/admin/coupons", label: "کدهای تخفیف", icon: TicketPercent },
+          { href: "/admin/marketing/abandoned-carts", label: "سبد‌های رها شده", icon: ShoppingCart },
+          { href: "/admin/coupons", label: "کد‌های تخفیف", icon: TicketPercent },
         ].map((item) => (
           <Link key={item.href} href={item.href} className="admin-panel flex items-center gap-3 p-4 text-sm hover:border-primary">
             <item.icon className="h-5 w-5 text-primary" />{item.label}

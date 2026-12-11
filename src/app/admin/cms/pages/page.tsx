@@ -22,7 +22,7 @@ export default async function AdminCmsPagesPage() {
 
   return (
     <div>
-      <AdminPageHeader title="صفحات" description="صفحات محتوایی با پیش‌نویس، انتشار زمان‌بندی‌شده، اسلاگ یکتا و متادیتای SEO. محتوا به‌صورت متن امن ذخیره می‌شود." />
+      <AdminPageHeader title="صفحات" description="صفحات محتوایی با پیش‌نویس، انتشار زمان‌بندی شده، اسلاگ یکتا و متادیتای SEO. محتوا به‌صورت متن امن ذخیره می‌شود." />
       <AdminCrudManager
         title="همه صفحات"
         endpoint="/api/admin/cms/pages"
@@ -40,7 +40,7 @@ export default async function AdminCmsPagesPage() {
           { key: "title", label: "عنوان صفحه", type: "text", required: true },
           { key: "slug", label: "اسلاگ", type: "text", required: true, ltr: true, hint: "فقط حروف کوچک انگلیسی، عدد و خط تیره" },
           { key: "status", label: "وضعیت", type: "select", options: Object.entries(cmsStatusLabels).map(([value, label]) => ({ value, label })) },
-          { key: "scheduledAt", label: "زمان انتشار", type: "datetime", hint: "برای وضعیت زمان‌بندی‌شده الزامی است" },
+          { key: "scheduledAt", label: "زمان انتشار", type: "datetime", hint: "برای وضعیت زمان‌بندی شده الزامی است" },
           { key: "excerpt", label: "خلاصه", type: "textarea", rows: 2 },
           { key: "content", label: "محتوا", type: "textarea", rows: 10, required: true },
           { key: "metaTitle", label: "عنوان SEO", type: "text" },

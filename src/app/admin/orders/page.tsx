@@ -9,7 +9,7 @@ import { orderStatusLabels, paymentStatusLabels } from "@/lib/labels";
 import type { OrderStatus } from "@prisma/client";
 import type { RawSearchParams } from "@/lib/search-params";
 
-export const metadata: Metadata = { title: "سفارشها — مدیریت" };
+export const metadata: Metadata = { title: "سفارش‌ها — مدیریت" };
 export const dynamic = "force-dynamic";
 
 const statuses: OrderStatus[] = ["PENDING_PAYMENT", "PAID", "PROCESSING", "PACKED", "SHIPPED", "DELIVERED", "CANCELLED", "REFUNDED"];
@@ -28,7 +28,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="mb-2 text-3xl font-semibold">سفارشها</h1>
+        <h1 className="mb-2 text-3xl font-semibold">سفارش‌ها</h1>
         <p className="text-sm text-ink/60">{formatNumber(result.total)} سفارش ثبت شده.</p>
       </div>
 
@@ -36,7 +36,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
         <form method="get" className="flex flex-wrap gap-3">
           <input name="q" defaultValue={q} placeholder="شماره سفارش یا موبایل" className="field max-w-xs flex-1" dir="ltr" />
           <select name="status" className="field max-w-48" defaultValue={status ?? ""}>
-            <option value="">همه وضعیتها</option>
+            <option value="">همه وضعیت‌ها</option>
             {statuses.map((item) => <option key={item} value={item}>{orderStatusLabels[item]}</option>)}
           </select>
           <select name="sort" className="field max-w-44" defaultValue={sort} aria-label="مرتب‌سازی">

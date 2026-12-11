@@ -31,7 +31,7 @@ export function OrderStatusForm({ orderId, currentStatus, transitions, labels }:
       });
       const body = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(body?.error?.message ?? "تغییر وضعیت ناموفق بود");
-      setMessage({ text: "وضعیت سفارش بهروز شد.", tone: "success" });
+      setMessage({ text: "وضعیت سفارش به‌روز شد.", tone: "success" });
       setNote("");
       setTrackingNumber("");
       router.refresh();
@@ -59,7 +59,7 @@ export function OrderStatusForm({ orderId, currentStatus, transitions, labels }:
           <Field label="یادداشت (اختیاری)" htmlFor="os-note">
             <Textarea id="os-note" maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} />
           </Field>
-          <Button type="submit" disabled={busy || !status}>{busy ? "در حال بهروزرسانی..." : "اعمال تغییر"}</Button>
+          <Button type="submit" disabled={busy || !status}>{busy ? "در حال به‌روزرسانی..." : "اعمال تغییر"}</Button>
           {message ? <Alert tone={message.tone}>{message.text}</Alert> : null}
         </form>
       ) : (

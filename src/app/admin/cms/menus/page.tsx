@@ -4,7 +4,7 @@ import { listMenus } from "@/services/cms";
 import { MenuManager } from "@/components/admin/menu-manager";
 import { AdminPageHeader } from "@/components/admin/admin-widgets";
 
-export const metadata: Metadata = { title: "منوها" };
+export const metadata: Metadata = { title: "منو‌ها" };
 export const dynamic = "force-dynamic";
 
 export default async function AdminMenusPage() {
@@ -12,7 +12,7 @@ export default async function AdminMenusPage() {
   const menus = await listMenus();
   return (
     <div>
-      <AdminPageHeader title="مدیریت منوها" description="منوی سربرگ، موبایل و پایین صفحه با آیتم‌های تودرتو، لینک خارجی و ترتیب دلخواه." />
+      <AdminPageHeader title="مدیریت منو‌ها" description="منوی سربرگ، موبایل و پایین صفحه با آیتم‌های تودرتو، لینک خارجی و ترتیب دلخواه." />
       <MenuManager menus={menus.map((menu) => ({
         id: menu.id,
         location: menu.location,

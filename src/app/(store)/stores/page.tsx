@@ -98,7 +98,7 @@ export default async function StoresPage() {
             <p className="eyebrow">THE BOUTIQUES</p>
             <h2 className="mt-3 text-3xl font-semibold sm:text-4xl">سه فضا، سه شهر</h2>
           </div>
-          <p className="max-w-md text-xs leading-6 text-ink/45">برای بازدیدهای گروهی یا مشاورهٔ استایل، لطفاً از قبل هماهنگ کنید تا وقت کافی داشته باشیم.</p>
+          <p className="max-w-md text-xs leading-6 text-ink/45">برای بازدید‌های گروهی یا مشاورهٔ استایل، لطفاً از قبل هماهنگ کنید تا وقت کافی داشته باشیم.</p>
         </div>
 
         <div className="grid gap-5 lg:grid-cols-3">

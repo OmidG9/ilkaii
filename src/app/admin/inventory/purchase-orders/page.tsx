@@ -87,7 +87,7 @@ export default async function AdminPurchaseOrdersPage({ searchParams }: { search
         </div>
       </Card>
       <Pagination page={page} pageCount={result.pageCount} pathname="/admin/inventory/purchase-orders" params={{ q: q || undefined, status }} />
-      <p className="text-[10px] text-ink/35">{formatNumber(result.total)} سفارش خرید — مبالغ بر اساس بهای خرید ثبت‌شده در هر قلم است.</p>
+      <p className="text-[10px] text-ink/35">{formatNumber(result.total)} سفارش خرید — مبالغ بر اساس بهای خرید ثبت شده در هر قلم است.</p>
     </div>
   );
 }

@@ -53,7 +53,7 @@ export async function updateCampaign(id: string, input: Partial<CampaignInput>, 
   const before = await prisma.marketingCampaign.findUnique({ where: { id } });
   if (!before) throw Errors.notFound("کمپین یافت نشد");
   if (before.status === "COMPLETED" && input.status && input.status !== "COMPLETED") {
-    throw Errors.conflict("کمپین تکمیل‌شده را نمی‌توان مجدداً فعال کرد");
+    throw Errors.conflict("کمپین تکمیل شده را نمی‌توان مجدداً فعال کرد");
   }
   const campaign = await prisma.marketingCampaign.update({ where: { id }, data: input });
   await audit({ actorId, action: "marketing.campaign_updated", entity: "MarketingCampaign", entityId: id, before: { name: before.name, status: before.status }, after: { name: campaign.name, status: campaign.status } });
@@ -157,7 +157,7 @@ export async function campaignPerformance() {
            COUNT(DISTINCT s.id) AS sessions,
            COUNT(DISTINCT CASE WHEN e.name='purchase' THEN e.id END) AS purchases,
            CAST(COALESCE(SUM(CASE WHEN e.name='purchase' THEN CAST(JSON_UNQUOTE(JSON_EXTRACT(e.metadata,'$.revenue')) AS DECIMAL(14,2)) WHEN e.name='refund' THEN -CAST(JSON_UNQUOTE(JSON_EXTRACT(e.metadata,'$.revenue')) AS DECIMAL(14,2)) ELSE 0 END),0) AS SIGNED) AS revenue
-    FROM AnalyticsSession s LEFT JOIN AnalyticsEvent e ON e.sessionId=s.id
+    FROM \`analyticssession\` s LEFT JOIN \`analyticsevent\` e ON e.sessionId=s.id
     GROUP BY campaign, source ORDER BY sessions DESC LIMIT 100`);
   return rows.map((row) => ({
     campaign: row.campaign,
@@ -204,7 +204,7 @@ export async function marketingStats() {
 export async function dispatchCampaign(id: string, actorId: string) {
   const campaign = await prisma.marketingCampaign.findUnique({ where: { id } });
   if (!campaign) throw Errors.notFound("کمپین یافت نشد");
-  if (campaign.channel === "BANNER") throw Errors.badRequest("کمپین بنری از طریق مدیریت بنرها منتشر می‌شود");
+  if (campaign.channel === "BANNER") throw Errors.badRequest("کمپین بنری از طریق مدیریت بنر‌ها منتشر می‌شود");
   if (campaign.status === "COMPLETED") throw Errors.conflict("این کمپین قبلاً ارسال شده است");
 
   const audience = campaign.audience ?? "subscribers";

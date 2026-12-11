@@ -25,7 +25,7 @@ export async function processAndStoreImage(file: File) {
   const original = Buffer.from(await file.arrayBuffer());
   const detected = detectType(original);
   if (!detected) throw Errors.badRequest("تنها تصاویر JPEG، PNG و WebP مجازاند");
-  if (file.type && file.type !== detected) throw Errors.badRequest("نوع اعلامشده تصویر با محتوای آن مطابقت ندارد");
+  if (file.type && file.type !== detected) throw Errors.badRequest("نوع اعلام شده تصویر با محتوای آن مطابقت ندارد");
 
   let pipeline: ReturnType<typeof sharp>;
   try {

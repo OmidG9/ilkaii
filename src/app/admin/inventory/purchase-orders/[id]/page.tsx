@@ -73,7 +73,7 @@ export default async function AdminPurchaseOrderDetailPage({ params }: Props) {
         <Card className="overflow-hidden">
           <div className="table-wrap">
             <table className="table-luxury min-w-[860px]">
-              <thead><tr><th>کالا</th><th>SKU</th><th>تعداد</th><th>دریافت‌شده</th><th>باقی‌مانده</th><th>بهای واحد</th><th>جمع</th></tr></thead>
+              <thead><tr><th>کالا</th><th>SKU</th><th>تعداد</th><th>دریافت شده</th><th>باقی‌مانده</th><th>بهای واحد</th><th>جمع</th></tr></thead>
               <tbody>
                 {order.items.map((item) => (
                   <tr key={item.id}>

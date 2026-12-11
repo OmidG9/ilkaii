@@ -13,7 +13,7 @@ ALTER TABLE `user` ADD COLUMN `adminNote` TEXT NULL,
     MODIFY `role` VARCHAR(64) NOT NULL DEFAULT 'CUSTOMER';
 
 -- CreateTable
-CREATE TABLE `CmsPage` (
+CREATE TABLE `cmspage` (
     `id` VARCHAR(191) NOT NULL,
     `slug` VARCHAR(160) NOT NULL,
     `title` VARCHAR(200) NOT NULL,
@@ -36,7 +36,7 @@ CREATE TABLE `CmsPage` (
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE `HomepageSection` (
+CREATE TABLE `homepagesection` (
     `id` VARCHAR(191) NOT NULL,
     `type` ENUM('HERO', 'BANNER', 'FEATURED_CATEGORIES', 'FEATURED_PRODUCTS', 'NEW_ARRIVALS', 'BEST_SELLERS', 'PROMOTIONAL', 'SEASONAL_COLLECTION', 'TESTIMONIALS', 'CUSTOM_CONTENT') NOT NULL,
     `title` VARCHAR(200) NULL,
@@ -55,7 +55,7 @@ CREATE TABLE `HomepageSection` (
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE `Banner` (
+CREATE TABLE `banner` (
     `id` VARCHAR(191) NOT NULL,
     `title` VARCHAR(200) NOT NULL,
     `subtitle` VARCHAR(400) NULL,
@@ -75,7 +75,7 @@ CREATE TABLE `Banner` (
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE `Menu` (
+CREATE TABLE `menu` (
     `id` VARCHAR(191) NOT NULL,
     `location` ENUM('HEADER', 'FOOTER', 'MOBILE') NOT NULL,
     `name` VARCHAR(120) NOT NULL,
@@ -87,7 +87,7 @@ CREATE TABLE `Menu` (
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE `MenuItem` (
+CREATE TABLE `menuitem` (
     `id` VARCHAR(191) NOT NULL,
     `menuId` VARCHAR(191) NOT NULL,
     `parentId` VARCHAR(191) NULL,
@@ -104,7 +104,7 @@ CREATE TABLE `MenuItem` (
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE `MediaAsset` (
+CREATE TABLE `mediaasset` (
     `id` VARCHAR(191) NOT NULL,
     `url` VARCHAR(1024) NOT NULL,
     `publicId` VARCHAR(512) NULL,
@@ -125,7 +125,7 @@ CREATE TABLE `MediaAsset` (
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE `BlogPost` (
+CREATE TABLE `blogpost` (
     `id` VARCHAR(191) NOT NULL,
     `slug` VARCHAR(180) NOT NULL,
     `title` VARCHAR(220) NOT NULL,
@@ -149,7 +149,7 @@ CREATE TABLE `BlogPost` (
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE `AnalyticsSession` (
+CREATE TABLE `analyticssession` (
     `id` VARCHAR(191) NOT NULL,
     `customerId` VARCHAR(191) NULL,
     `firstSeenAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
@@ -177,7 +177,7 @@ CREATE TABLE `AnalyticsSession` (
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE `AnalyticsEvent` (
+CREATE TABLE `analyticsevent` (
     `id` VARCHAR(191) NOT NULL,
     `eventId` VARCHAR(64) NOT NULL,
     `sessionId` VARCHAR(191) NOT NULL,
@@ -207,7 +207,7 @@ CREATE TABLE `AnalyticsEvent` (
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE `AnalyticsDailyAggregate` (
+CREATE TABLE `analyticsdailyaggregate` (
     `id` VARCHAR(191) NOT NULL,
     `day` DATE NOT NULL,
     `visitors` INTEGER NOT NULL DEFAULT 0,
@@ -226,7 +226,7 @@ CREATE TABLE `AnalyticsDailyAggregate` (
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE `AnalyticsConsent` (
+CREATE TABLE `analyticsconsent` (
     `id` VARCHAR(191) NOT NULL,
     `sessionId` VARCHAR(64) NULL,
     `customerId` VARCHAR(191) NULL,
@@ -241,7 +241,7 @@ CREATE TABLE `AnalyticsConsent` (
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE `MarketingCampaign` (
+CREATE TABLE `marketingcampaign` (
     `id` VARCHAR(191) NOT NULL,
     `name` VARCHAR(180) NOT NULL,
     `channel` ENUM('EMAIL', 'SMS', 'BANNER') NOT NULL DEFAULT 'EMAIL',
@@ -266,7 +266,7 @@ CREATE TABLE `MarketingCampaign` (
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE `NewsletterSubscriber` (
+CREATE TABLE `newslettersubscriber` (
     `id` VARCHAR(191) NOT NULL,
     `email` VARCHAR(320) NULL,
     `phone` VARCHAR(20) NULL,
@@ -286,7 +286,7 @@ CREATE TABLE `NewsletterSubscriber` (
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE `NotificationLog` (
+CREATE TABLE `notificationlog` (
     `id` VARCHAR(191) NOT NULL,
     `channel` ENUM('EMAIL', 'SMS') NOT NULL,
     `recipient` VARCHAR(320) NOT NULL,
@@ -304,7 +304,7 @@ CREATE TABLE `NotificationLog` (
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE `IntegrationSecret` (
+CREATE TABLE `integrationsecret` (
     `id` VARCHAR(191) NOT NULL,
     `key` VARCHAR(120) NOT NULL,
     `encryptedValue` LONGTEXT NOT NULL,
@@ -318,7 +318,7 @@ CREATE TABLE `IntegrationSecret` (
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE `BackgroundJob` (
+CREATE TABLE `backgroundjob` (
     `id` VARCHAR(191) NOT NULL,
     `name` VARCHAR(120) NOT NULL,
     `status` ENUM('PENDING', 'RUNNING', 'SUCCESS', 'FAILED') NOT NULL DEFAULT 'PENDING',
@@ -335,7 +335,7 @@ CREATE TABLE `BackgroundJob` (
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE `SystemEvent` (
+CREATE TABLE `systemevent` (
     `id` VARCHAR(191) NOT NULL,
     `level` ENUM('INFO', 'WARN', 'ERROR', 'CRITICAL') NOT NULL DEFAULT 'INFO',
     `type` VARCHAR(80) NOT NULL,
@@ -349,23 +349,23 @@ CREATE TABLE `SystemEvent` (
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateIndex
-CREATE INDEX `AuditLog_entity_entityId_idx` ON `AuditLog`(`entity`, `entityId`);
+CREATE INDEX `AuditLog_entity_entityId_idx` ON `auditlog`(`entity`, `entityId`);
 
 -- AddForeignKey
-ALTER TABLE `MenuItem` ADD CONSTRAINT `MenuItem_menuId_fkey` FOREIGN KEY (`menuId`) REFERENCES `Menu`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE `menuitem` ADD CONSTRAINT `MenuItem_menuId_fkey` FOREIGN KEY (`menuId`) REFERENCES `menu`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `MenuItem` ADD CONSTRAINT `MenuItem_parentId_fkey` FOREIGN KEY (`parentId`) REFERENCES `MenuItem`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE `menuitem` ADD CONSTRAINT `MenuItem_parentId_fkey` FOREIGN KEY (`parentId`) REFERENCES `menuitem`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `AnalyticsSession` ADD CONSTRAINT `AnalyticsSession_customerId_fkey` FOREIGN KEY (`customerId`) REFERENCES `User`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+ALTER TABLE `analyticssession` ADD CONSTRAINT `AnalyticsSession_customerId_fkey` FOREIGN KEY (`customerId`) REFERENCES `user`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `AnalyticsEvent` ADD CONSTRAINT `AnalyticsEvent_sessionId_fkey` FOREIGN KEY (`sessionId`) REFERENCES `AnalyticsSession`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE `analyticsevent` ADD CONSTRAINT `AnalyticsEvent_sessionId_fkey` FOREIGN KEY (`sessionId`) REFERENCES `analyticssession`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `AnalyticsEvent` ADD CONSTRAINT `AnalyticsEvent_customerId_fkey` FOREIGN KEY (`customerId`) REFERENCES `User`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+ALTER TABLE `analyticsevent` ADD CONSTRAINT `AnalyticsEvent_customerId_fkey` FOREIGN KEY (`customerId`) REFERENCES `user`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `MarketingCampaign` ADD CONSTRAINT `MarketingCampaign_couponId_fkey` FOREIGN KEY (`couponId`) REFERENCES `Coupon`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+ALTER TABLE `marketingcampaign` ADD CONSTRAINT `MarketingCampaign_couponId_fkey` FOREIGN KEY (`couponId`) REFERENCES `coupon`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 

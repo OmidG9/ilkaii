@@ -158,7 +158,7 @@ export function InventoryStockTable({ rows, suppliers }: Props) {
             );
           })}
           {!rows.length ? (
-            <tr><td colSpan={11} className="py-10 text-center text-ink/50">کالایی با این فیلترها یافت نشد.</td></tr>
+            <tr><td colSpan={11} className="py-10 text-center text-ink/50">کالایی با این فیلتر‌ها یافت نشد.</td></tr>
           ) : null}
         </tbody>
       </table>

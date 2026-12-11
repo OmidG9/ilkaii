@@ -15,7 +15,7 @@ const shopLinks = [
   { href: "/collections", label: "کالکشن‌ها" },
   { href: "/sale", label: "حراج فصل" },
   { href: "/lookbook", label: "لوک‌بوک" },
-  { href: "/brands", label: "برندها" },
+  { href: "/brands", label: "برند‌ها" },
 ];
 
 const helpLinks = [
@@ -112,7 +112,7 @@ export function Footer({ site, menu }: { site: SiteConfig; menu?: StoreMenuItem[
             <span className="inline-flex items-center gap-1.5"><Instagram className="h-3.5 w-3.5" /> ilkaii@</span>
           </div>
         </div>
-        <p className="mt-4 text-[10px] text-ink/25">طراحی‌شده برای پوشیدن، نه فقط دیدن. <Send className="mr-1 inline h-3 w-3" /></p>
+        <p className="mt-4 text-[10px] text-ink/25">طراحی شده برای پوشیدن، نه فقط دیدن. <Send className="mr-1 inline h-3 w-3" /></p>
       </div>
     </footer>
   );

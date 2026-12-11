@@ -19,7 +19,7 @@ export default async function ReturnsPage() {
     <LegalPage
       eyebrow="POLICY / RETURNS"
       title="بازگشت کالا"
-      description="اگر قطعهٔ انتخاب‌شده مناسب نبود، مسیر بازگشت را ساده و قابل پیش‌بینی نگه داشته‌ایم."
+      description="اگر قطعهٔ انتخاب شده مناسب نبود، مسیر بازگشت را ساده و قابل پیش‌بینی نگه داشته‌ایم."
       icon={Undo2}
       aside={
         <div className="rounded-2xl border border-line bg-surface p-5">
@@ -75,7 +75,7 @@ export default async function ReturnsPage() {
             "کالا استفاده شده، شسته شده یا تغییر داده شده باشد.",
             "برچسب اصلی جدا شده یا بسته‌بندی آسیب جدی دیده باشد.",
             "درخواست پس از ۷ روز از تحویل ثبت شده باشد.",
-            "کالای سفارشی یا اصلاح‌شده، مگر دارای ایراد تولیدی باشد.",
+            "کالای سفارشی یا اصلاح شده، مگر دارای ایراد تولیدی باشد.",
           ].map((item) => (
             <li key={item} className="flex items-start gap-3"><span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/40" />{item}</li>
           ))}
@@ -83,7 +83,7 @@ export default async function ReturnsPage() {
       </section>
 
       <p className="rounded-2xl bg-canvas px-4 py-3 text-xs leading-6 text-ink/45">
-        برای کالاهای حراج و آخرین موجودی، شرایط بازگشت یکسان است؛ اما در صورت تعویض، موجودی سایز دیگر تضمین نمی‌شود. در صورت ایراد تولیدی، هزینهٔ ارسال با فروشگاه است.
+        برای کالا‌های حراج و آخرین موجودی، شرایط بازگشت یکسان است؛ اما در صورت تعویض، موجودی سایز دیگر تضمین نمی‌شود. در صورت ایراد تولیدی، هزینهٔ ارسال با فروشگاه است.
       </p>
 
       <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-primary/20 bg-primary/[0.03] p-5">

@@ -39,8 +39,8 @@ export function ProductFilters({ categories, initial, lockedCategory, sizes = DE
   const set = (key: string, value: string) => setForm((prev) => ({ ...prev, [key]: value }));
 
   return (
-    <aside aria-label="فیلترهای محصول" className="surface-card space-y-4 p-5">
-      <h2 className="text-base font-semibold">فیلترها</h2>
+    <aside aria-label="فیلتر‌های محصول" className="surface-card space-y-4 p-5">
+      <h2 className="text-base font-semibold">فیلتر‌ها</h2>
       <div>
         <label htmlFor="filter-search" className="mb-2 block text-xs text-ink/60">جستجو</label>
         <Input id="filter-search" value={form.q ?? ""} onChange={(e) => set("q", e.target.value)} placeholder="نام محصول" />
@@ -49,7 +49,7 @@ export function ProductFilters({ categories, initial, lockedCategory, sizes = DE
       <div>
         <label htmlFor="filter-category" className="mb-2 block text-xs text-ink/60">دستهبندی</label>
         <Select id="filter-category" value={form.category ?? ""} onChange={(e) => set("category", e.target.value)}>
-          <option value="">همه دستهها</option>
+          <option value="">همه دسته‌ها</option>
           {categories.map((category) => <option key={category.slug} value={category.slug}>{category.name}</option>)}
         </Select>
       </div>
@@ -67,14 +67,14 @@ export function ProductFilters({ categories, initial, lockedCategory, sizes = DE
       <div>
         <label htmlFor="filter-size" className="mb-2 block text-xs text-ink/60">سایز</label>
         <Select id="filter-size" value={form.size ?? ""} onChange={(e) => set("size", e.target.value)}>
-          <option value="">همه سایزها</option>
+          <option value="">همه سایز‌ها</option>
           {sizes.map((size) => <option key={size} value={size}>{size}</option>)}
         </Select>
       </div>
       <div>
         <label htmlFor="filter-color" className="mb-2 block text-xs text-ink/60">رنگ</label>
         <Select id="filter-color" value={form.color ?? ""} onChange={(e) => set("color", e.target.value)}>
-          <option value="">همه رنگها</option>
+          <option value="">همه رنگ‌ها</option>
           {colors.map((color) => <option key={color} value={color}>{color}</option>)}
         </Select>
       </div>
@@ -89,7 +89,7 @@ export function ProductFilters({ categories, initial, lockedCategory, sizes = DE
       </div>
       <label className="flex min-h-11 items-center gap-2 text-sm">
         <input type="checkbox" className="h-5 w-5 accent-[var(--color-primary)]" checked={form.available === "true"} onChange={(e) => set("available", e.target.checked ? "true" : "")} />
-        فقط موجودیها
+        فقط موجودی‌ها
       </label>
       <div className="flex gap-2 pt-2">
         <Button onClick={apply} className="flex-1">اعمال فیلتر</Button>

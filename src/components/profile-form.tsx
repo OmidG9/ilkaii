@@ -67,7 +67,7 @@ export function ProfileForm({ profile }: { profile: Profile }) {
         <div className="sm:col-span-2">
           <label className="flex min-h-11 items-center gap-2 text-xs text-ink/65">
             <Checkbox checked={form.marketingOptIn} onChange={(event) => setForm({ ...form, marketingOptIn: event.target.checked })} />
-            مایل به دریافت پیام‌های بازاریابی و پیشنهادهای ویژه هستم
+            مایل به دریافت پیام‌های بازاریابی و پیشنهاد‌های ویژه هستم
           </label>
         </div>
         <div className="sm:col-span-2">

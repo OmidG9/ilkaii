@@ -162,7 +162,7 @@ export default async function ProductPage({ params }: Props) {
           </div>
 
           <Card className="p-5 text-xs leading-6 text-ink/60">
-            سفارشها در تاریخ {formatJalali(new Date())} طبق شرایط حمل و نقل پردازش میشوند. تمام قیمتها به تومان است.
+            سفارش‌ها در تاریخ {formatJalali(new Date())} طبق شرایط حمل و نقل پردازش می‌شوند. تمام قیمت‌ها به تومان است.
           </Card>
         </div>
       </div>
@@ -177,7 +177,7 @@ export default async function ProductPage({ params }: Props) {
       {site.features.reviews ? (
         <section className="mt-20 grid gap-8 lg:grid-cols-2">
           <div>
-            <SectionTitle title="نظرات مشتریان" subtitle={`${formatNumber(reviews.length)} نظر تأییدشده`} />
+            <SectionTitle title="نظرات مشتریان" subtitle={`${formatNumber(reviews.length)} نظر تأیید شده`} />
             {reviews.length ? (
               <div className="space-y-4">
                 {reviews.map((review) => (

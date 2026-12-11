@@ -38,7 +38,7 @@ export default async function AdminDashboardPage({ searchParams }: { searchParam
     <div className="space-y-6">
       <AdminPageHeader
         title="داشبورد"
-        description="معیارهای واقعی فروشگاه از پایگاه داده؛ بازه‌ها بر اساس تقویم تهران محاسبه می‌شوند."
+        description="معیار‌های واقعی فروشگاه از پایگاه داده؛ بازه‌ها بر اساس تقویم تهران محاسبه می‌شوند."
         actions={<AdminDateRangePicker />}
       />
       <p className="-mt-3 text-[11px] text-ink/40">
@@ -46,32 +46,32 @@ export default async function AdminDashboardPage({ searchParams }: { searchParam
       </p>
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <AdminStatCard label="فروش ناخالص" value={formatToman(data.revenue.gross)} delta={delta} hint="پرداخت‌شده در بازه" icon={<CircleDollarSign className="h-5 w-5" />} definition="مجموع مبلغ سفارش‌های پرداخت‌شده؛ پیش از کسر بازپرداخت." />
-        <AdminStatCard label="فروش خالص" value={formatToman(data.revenue.net)} hint={`بازپرداخت: ${formatToman(data.revenue.refunds)}`} icon={<TrendingUp className="h-5 w-5" />} definition="فروش ناخالص منهای بازپرداخت‌های ثبت‌شده." tone={data.revenue.refunds > 0 ? "warning" : "default"} />
-        <AdminStatCard label="سفارش‌های پرداخت‌شده" value={formatNumber(data.revenue.paidOrders)} hint={`کل سفارش‌ها: ${formatNumber(data.orders.total)}`} icon={<ShoppingBag className="h-5 w-5" />} href="/admin/orders?status=PAID" />
-        <AdminStatCard label="میانگین ارزش سفارش" value={data.revenue.averageOrderValue === null ? "—" : formatToman(data.revenue.averageOrderValue)} hint="AOV = فروش ناخالص ÷ سفارش پرداخت‌شده" icon={<Activity className="h-5 w-5" />} />
+        <AdminStatCard label="فروش ناخالص" value={formatToman(data.revenue.gross)} delta={delta} hint="پرداخت شده در بازه" icon={<CircleDollarSign className="h-5 w-5" />} definition="مجموع مبلغ سفارش‌های پرداخت شده؛ پیش از کسر بازپرداخت." />
+        <AdminStatCard label="فروش خالص" value={formatToman(data.revenue.net)} hint={`بازپرداخت: ${formatToman(data.revenue.refunds)}`} icon={<TrendingUp className="h-5 w-5" />} definition="فروش ناخالص منهای بازپرداخت‌های ثبت شده." tone={data.revenue.refunds > 0 ? "warning" : "default"} />
+        <AdminStatCard label="سفارش‌های پرداخت شده" value={formatNumber(data.revenue.paidOrders)} hint={`کل سفارش‌ها: ${formatNumber(data.orders.total)}`} icon={<ShoppingBag className="h-5 w-5" />} href="/admin/orders?status=PAID" />
+        <AdminStatCard label="میانگین ارزش سفارش" value={data.revenue.averageOrderValue === null ? "—" : formatToman(data.revenue.averageOrderValue)} hint="AOV = فروش ناخالص ÷ سفارش پرداخت شده" icon={<Activity className="h-5 w-5" />} />
         <AdminStatCard label="در انتظار پرداخت" value={formatNumber(data.orders.pending)} hint="نیازمند پیگیری" tone={data.orders.pending ? "warning" : "default"} href="/admin/orders?status=PENDING_PAYMENT" />
-        <AdminStatCard label="تکمیل‌شده" value={formatNumber(data.orders.completed)} hint="پرداخت تا تحویل" tone="success" href="/admin/orders?status=DELIVERED" />
-        <AdminStatCard label="لغو شده" value={formatNumber(data.orders.cancelled)} hint={`بازپرداخت‌شده: ${formatNumber(data.orders.refunded)}`} tone={data.orders.cancelled ? "danger" : "default"} href="/admin/orders?status=CANCELLED" />
+        <AdminStatCard label="تکمیل شده" value={formatNumber(data.orders.completed)} hint="پرداخت تا تحویل" tone="success" href="/admin/orders?status=DELIVERED" />
+        <AdminStatCard label="لغو شده" value={formatNumber(data.orders.cancelled)} hint={`بازپرداخت شده: ${formatNumber(data.orders.refunded)}`} tone={data.orders.cancelled ? "danger" : "default"} href="/admin/orders?status=CANCELLED" />
         <AdminStatCard label="مشتریان" value={formatNumber(data.customers.total)} hint={`جدید در بازه: ${formatNumber(data.customers.newCustomers)}`} icon={<Users className="h-5 w-5" />} href="/admin/customers" />
         <AdminStatCard label="مشتریان خریدار" value={formatNumber(data.customers.buyers)} hint={`بازگشتی: ${formatNumber(data.customers.returningBuyers)}`} href="/admin/customers" />
-        <AdminStatCard label="نرخ تبدیل" value={data.revenue.conversionRate === null ? "—" : `${formatNumber(Math.round(data.revenue.conversionRate * 10) / 10)}٪`} hint={data.revenue.conversionRate === null ? "داده نشست کافی نیست" : `سفارش ÷ ${formatNumber(data.revenue.sessionCount)} نشست`} definition="نرخ تبدیل = سفارش پرداخت‌شده ÷ نشست‌های آغازشده در بازه." />
+        <AdminStatCard label="نرخ تبدیل" value={data.revenue.conversionRate === null ? "—" : `${formatNumber(Math.round(data.revenue.conversionRate * 10) / 10)}٪`} hint={data.revenue.conversionRate === null ? "داده نشست کافی نیست" : `سفارش ÷ ${formatNumber(data.revenue.sessionCount)} نشست`} definition="نرخ تبدیل = سفارش پرداخت شده ÷ نشست‌های آغاز شده در بازه." />
         <AdminStatCard label="نشست فعال" value={formatNumber(data.revenue.activeSessions)} hint="۳۰ دقیقه اخیر" definition="نشست‌هایی که آخرین رویداد آن‌ها در ۳۰ دقیقه گذشته ثبت شده است." />
         <AdminStatCard label="موجودی کم" value={formatNumber(data.lowStockCount)} hint="تنوع‌های زیر آستانه" tone={data.lowStockCount ? "danger" : "success"} icon={<PackageMinus className="h-5 w-5" />} href="/admin/inventory?stock=low" />
-        <AdminStatCard label="ارزش موجودی انبار" value={formatToman(inventoryValue.costValue)} hint={`${formatNumber(inventoryValue.units)} واحد — ارزش فروش ${formatToman(inventoryValue.retailValue)}`} icon={<Warehouse className="h-5 w-5" />} href="/admin/inventory" definition="مجموع موجودی × بهای خرید ثبت‌شده؛ برای ارزش‌گذاری دقیق، بهای خرید تنوع‌ها را تکمیل کنید." />
+        <AdminStatCard label="ارزش موجودی انبار" value={formatToman(inventoryValue.costValue)} hint={`${formatNumber(inventoryValue.units)} واحد — ارزش فروش ${formatToman(inventoryValue.retailValue)}`} icon={<Warehouse className="h-5 w-5" />} href="/admin/inventory" definition="مجموع موجودی × بهای خرید ثبت شده؛ برای ارزش‌گذاری دقیق، بهای خرید تنوع‌ها را تکمیل کنید." />
       </div>
 
       <div className="grid gap-5 xl:grid-cols-2">
-        <AdminChart title="روند فروش روزانه" subtitle="مبلغ سفارش‌های پرداخت‌شده (تومان)" data={data.charts.salesDaily} type="line" valueLabel="تومان" formatValue={(value) => formatToman(value)} />
-        <AdminChart title="روند سفارش‌ها" subtitle="تعداد سفارش ثبت‌شده در هر روز" data={data.charts.ordersDaily} type="bar" valueLabel="سفارش" />
-        <AdminChart title="روند بازدید" subtitle="نشست‌های یکتای ثبت‌شده توسط تحلیل داخلی" data={data.charts.visitorsDaily} type="line" valueLabel="نشست" emptyText="هنوز داده تحلیلی در این بازه ثبت نشده است." />
-        <AdminChart title="فروش بر اساس دسته‌بندی" subtitle="سهم دسته‌بندی‌ها از مبلغ اقلام فروخته‌شده" data={data.charts.salesByCategory} type="donut" valueLabel="تومان" formatValue={(value) => formatToman(value)} />
+        <AdminChart title="روند فروش روزانه" subtitle="مبلغ سفارش‌های پرداخت شده (تومان)" data={data.charts.salesDaily} type="line" valueLabel="تومان" formatValue={(value) => formatToman(value)} />
+        <AdminChart title="روند سفارش‌ها" subtitle="تعداد سفارش ثبت شده در هر روز" data={data.charts.ordersDaily} type="bar" valueLabel="سفارش" />
+        <AdminChart title="روند بازدید" subtitle="نشست‌های یکتای ثبت شده توسط تحلیل داخلی" data={data.charts.visitorsDaily} type="line" valueLabel="نشست" emptyText="هنوز داده تحلیلی در این بازه ثبت نشده است." />
+        <AdminChart title="فروش بر اساس دسته‌بندی" subtitle="سهم دسته‌بندی‌ها از مبلغ اقلام فروخته شده" data={data.charts.salesByCategory} type="donut" valueLabel="تومان" formatValue={(value) => formatToman(value)} />
         <AdminChart title="پرفروش‌ترین محصولات" subtitle="بر اساس مبلغ فروش" data={data.charts.salesByProduct} type="bar" valueLabel="تومان" formatValue={(value) => formatToman(value)} />
         <section className="admin-panel p-5">
           <div className="mb-4 flex items-center justify-between gap-2">
             <div>
               <h2 className="text-sm font-semibold">منابع ترافیک</h2>
-              <p className="mt-1 text-[11px] text-ink/45">بر اساس UTM نشست‌های ثبت‌شده و رویداد خرید همان نشست</p>
+              <p className="mt-1 text-[11px] text-ink/45">بر اساس UTM نشست‌های ثبت شده و رویداد خرید همان نشست</p>
             </div>
           </div>
           {data.charts.trafficSources.length ? (
@@ -90,7 +90,7 @@ export default async function AdminDashboardPage({ searchParams }: { searchParam
                 </tbody>
               </table>
             </div>
-          ) : <p className="rounded-xl border border-dashed border-line p-8 text-center text-xs text-ink/45">داده ترافیک هنوز در دسترس نیست؛ با شروع جمع‌آوری رویدادها پر می‌شود.</p>}
+          ) : <p className="rounded-xl border border-dashed border-line p-8 text-center text-xs text-ink/45">داده ترافیک هنوز در دسترس نیست؛ با شروع جمع‌آوری رویداد‌ها پر می‌شود.</p>}
         </section>
       </div>
 
@@ -150,7 +150,7 @@ export default async function AdminDashboardPage({ searchParams }: { searchParam
       </section>
 
       <p className="text-[10px] leading-5 text-ink/35">
-        تعاریف: فروش ناخالص مجموع مبلغ سفارش‌های پرداخت‌شده در بازه است. فروش خالص بازپرداخت‌های ثبت‌شده در همان بازه را کسر می‌کند. درآمد ارسال و تخفیف جداگانه نمایش داده می‌شود. نرخ تبدیل فقط با داده واقعی نشست محاسبه می‌شود و در نبود داده «—» است.
+        تعاریف: فروش ناخالص مجموع مبلغ سفارش‌های پرداخت شده در بازه است. فروش خالص بازپرداخت‌های ثبت شده در همان بازه را کسر می‌کند. درآمد ارسال و تخفیف جداگانه نمایش داده می‌شود. نرخ تبدیل فقط با داده واقعی نشست محاسبه می‌شود و در نبود داده «—» است.
       </p>
     </div>
   );

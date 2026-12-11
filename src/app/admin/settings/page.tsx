@@ -19,7 +19,7 @@ export const dynamic = "force-dynamic";
 
 const tabs = [
   { key: "general", label: "عمومی و برند" },
-  { key: "integrations", label: "یکپارچه‌سازی و رازها" },
+  { key: "integrations", label: "یکپارچه‌سازی و راز‌ها" },
   { key: "analytics", label: "تحلیل و حریم خصوصی" },
   { key: "operations", label: "عملیات و پشتیبان‌گیری" },
 ] as const;
@@ -41,7 +41,7 @@ export default async function AdminSettingsPage({ searchParams }: { searchParams
     <div className="space-y-5">
       <AdminPageHeader
         title="تنظیمات سیستم"
-        description="تنظیمات برند، یکپارچه‌سازی‌ها، تحلیل و عملیات. رازهای یکپارچه‌سازی فقط برای نقش دارای settings.manage و به‌صورت پوشانده‌شده نمایش داده می‌شوند."
+        description="تنظیمات برند، یکپارچه‌سازی‌ها، تحلیل و عملیات. راز‌های یکپارچه‌سازی فقط برای نقش دارای settings.manage و به‌صورت پوشانده شده نمایش داده می‌شوند."
       />
       <nav className="flex flex-wrap gap-1.5" aria-label="بخش تنظیمات">
         {tabs.map((item) => (
@@ -56,7 +56,7 @@ export default async function AdminSettingsPage({ searchParams }: { searchParams
 
       {tab === "integrations" ? (
         <div className="space-y-4">
-          <Alert tone="info">در محیط تولید، سرویس‌های ناشناخته مسدود می‌شوند. رازها با AES-256-GCM رمزنگاری می‌شوند و هرگز در خروجی API یا گزارش اقدامات ثبت نمی‌شوند.</Alert>
+          <Alert tone="info">در محیط تولید، سرویس‌های ناشناخته مسدود می‌شوند. راز‌ها با AES-256-GCM رمزنگاری می‌شوند و هرگز در خروجی API یا گزارش اقدامات ثبت نمی‌شوند.</Alert>
           <IntegrationSecrets secrets={secrets.map((secret) => ({
             key: secret.key, label: secret.label, group: secret.group, configured: secret.configured,
             maskedHint: secret.maskedHint, updatedAt: secret.updatedAt?.toISOString() ?? null,
@@ -64,7 +64,7 @@ export default async function AdminSettingsPage({ searchParams }: { searchParams
           <section className="admin-panel max-w-3xl p-5 text-xs text-ink/55">
             <h2 className="mb-2 text-sm font-semibold text-ink">ذخیره‌سازی رسانه</h2>
             <p>درایور فعال از متغیر محیطی STORAGE_DRIVER خوانده می‌شود. مصرف کتابخانه رسانه: {formatNumber(media.files)} فایل — {formatNumber(Math.round(media.bytes / 1024))} کیلوبایت.</p>
-            <p className="mt-2">تغییر درایور نیازمند تغییر متغیر محیطی و راه‌اندازی مجدد است؛ کلیدهای Cloudinary را در همین بخش ثبت کنید.</p>
+            <p className="mt-2">تغییر درایور نیازمند تغییر متغیر محیطی و راه‌اندازی مجدد است؛ کلید‌های Cloudinary را در همین بخش ثبت کنید.</p>
           </section>
         </div>
       ) : null}
@@ -73,9 +73,9 @@ export default async function AdminSettingsPage({ searchParams }: { searchParams
         <div className="space-y-4">
           <SimpleSettingsForm
             title="تحلیل رفتار و رضایت"
-            description="جمع‌آوری رویدادهای داخلی، نیاز به رضایت و مدت نگهداری داده خام را کنترل کنید. تغییرات بلافاصله اعمال می‌شوند."
+            description="جمع‌آوری رویداد‌های داخلی، نیاز به رضایت و مدت نگهداری داده خام را کنترل کنید. تغییرات بلافاصله اعمال می‌شوند."
             fields={[
-              { key: "analytics.enabled", label: "فعال بودن جمع‌آوری رویداد", type: "checkbox", hint: "در صورت خاموش بودن، API رویدادها را نمی‌پذیرد." },
+              { key: "analytics.enabled", label: "فعال بودن جمع‌آوری رویداد", type: "checkbox", hint: "در صورت خاموش بودن، API رویداد‌ها را نمی‌پذیرد." },
               { key: "analytics.requireConsent", label: "نیاز به رضایت کاربر برای تحلیل", type: "checkbox", hint: "در صورت فعال بودن، بنر رضایت نمایش داده می‌شود." },
               { key: "analytics.retentionDays", label: "مدت نگهداری رویداد خام (روز)", type: "number", hint: "حداقل ۷ و حداکثر ۷۳۰ روز" },
               { key: "privacy.marketingConsent", label: "الزام رضایت برای پیام بازاریابی", type: "checkbox" },
@@ -119,9 +119,9 @@ export default async function AdminSettingsPage({ searchParams }: { searchParams
           />
           <div className="admin-panel max-w-3xl p-5 text-xs leading-6 text-ink/55">
             <h2 className="mb-2 text-sm font-semibold text-ink">نگهداری دوره‌ای</h2>
-            <p>وظیفه نگهداری (انتشار محتوای زمان‌بندی‌شده، حذف رویدادهای قدیمی و پاکسازی رویدادهای سیستمی) از مسیر محافظت‌شده cron قابل اجراست:</p>
+            <p>وظیفه نگهداری (انتشار محتوای زمان‌بندی شده، حذف رویداد‌های قدیمی و پاکسازی رویداد‌های سیستمی) از مسیر محافظت شده cron قابل اجراست:</p>
             <code dir="ltr" className="mt-2 block rounded-lg bg-canvas p-3 text-[10px]">POST /api/cron/maintenance — Authorization: Bearer $CRON_SECRET</code>
-            <p className="mt-2">وضعیت آخرین اجراها در <Link href="/admin/system" className="text-primary hover:underline">سلامت سیستم</Link> دیده می‌شود.</p>
+            <p className="mt-2">وضعیت آخرین اجرا‌ها در <Link href="/admin/system" className="text-primary hover:underline">سلامت سیستم</Link> دیده می‌شود.</p>
           </div>
         </div>
       ) : null}

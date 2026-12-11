@@ -25,7 +25,7 @@ const groups: Group[] = [
     { key: "seo.defaultTitle", label: "عنوان پیش‌فرض", type: "text" },
     { key: "seo.defaultDescription", label: "توضیح پیش‌فرض", type: "textarea" },
   ] },
-  { title: "رنگهای پوسته", fields: [
+  { title: "رنگ‌های پوسته", fields: [
     { key: "theme.primary", label: "رنگ اصلی", type: "color" },
     { key: "theme.secondary", label: "رنگ دوم", type: "color" },
     { key: "theme.background", label: "پسزمینه", type: "color" },
@@ -43,10 +43,10 @@ const groups: Group[] = [
     { key: "shipping.tipax", label: "تیپاکس", type: "number" },
     { key: "shipping.freeThreshold", label: "آستانه ارسال رایگان", type: "number" },
   ] },
-  { title: "قابلیتها", fields: [
-    { key: "features.wishlist", label: "علاقهمندیها", type: "checkbox" },
+  { title: "قابلیت‌ها", fields: [
+    { key: "features.wishlist", label: "علاقهمندی‌ها", type: "checkbox" },
     { key: "features.reviews", label: "نظرات", type: "checkbox" },
-    { key: "features.coupons", label: "کدهای تخفیف", type: "checkbox" },
+    { key: "features.coupons", label: "کد‌های تخفیف", type: "checkbox" },
     { key: "features.sizeGuide", label: "راهنمای سایز", type: "checkbox" },
     { key: "features.newsletter", label: "خبرنامه", type: "checkbox" },
   ] },
@@ -92,7 +92,7 @@ export function SettingsForm({ config, overrides }: { config: SiteConfig; overri
       });
       const body = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(body?.error?.message ?? "ذخیره تنظیمات ناموفق بود");
-      setMessage({ text: "تنظیمات ذخیره شد. تغییرات بلافاصله اعمال میشوند.", tone: "success" });
+      setMessage({ text: "تنظیمات ذخیره شد. تغییرات بلافاصله اعمال می‌شوند.", tone: "success" });
       router.refresh();
     } catch (error) {
       setMessage({ text: error instanceof Error ? error.message : "خطای ارتباطی", tone: "error" });

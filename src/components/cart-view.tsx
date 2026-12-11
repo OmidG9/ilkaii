@@ -109,7 +109,7 @@ export function CartView({ initialCart, shipping, freeThreshold }: {
         <h2 className="mb-5 text-lg font-semibold">خلاصه سفارش</h2>
         <dl className="space-y-3 text-sm">
           <div className="flex items-center justify-between">
-            <dt className="text-ink/60">جمع کالاها ({formatNumber(view.itemCount)})</dt>
+            <dt className="text-ink/60">جمع کالا‌ها ({formatNumber(view.itemCount)})</dt>
             <dd dir="ltr">{formatToman(view.subtotal)}</dd>
           </div>
           <div className="flex items-center justify-between">

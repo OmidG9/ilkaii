@@ -91,7 +91,7 @@ export default async function SalePage() {
             <h2 className="mt-3 text-3xl font-semibold sm:text-4xl">قطعه‌های باقی‌مانده</h2>
           </div>
           <div className="flex flex-wrap gap-2 text-xs text-ink/50">
-            <span className="rounded-full border border-line bg-surface px-3 py-1.5">مرتب‌شده: جدیدترین</span>
+            <span className="rounded-full border border-line bg-surface px-3 py-1.5">مرتب شده: جدیدترین</span>
             <Link href="/shop?sort=price-asc" className="rounded-full border border-line bg-surface px-3 py-1.5 hover:border-primary hover:text-primary">همهٔ محصولات</Link>
           </div>
         </div>
@@ -130,14 +130,14 @@ export default async function SalePage() {
           <div>
             <p className="eyebrow">BEFORE YOU GO</p>
             <h2 className="mt-3 text-2xl font-semibold">کد تخفیف دارید؟</h2>
-            <p className="mt-2 max-w-xl text-sm leading-7 text-ink/55">کد را در مرحلهٔ تسویه حساب وارد کنید. کدهای تخفیف با قیمت حراج قابل ترکیب نیستند، مگر در شرایط اعلام‌شده.</p>
+            <p className="mt-2 max-w-xl text-sm leading-7 text-ink/55">کد را در مرحلهٔ تسویه حساب وارد کنید. کد‌های تخفیف با قیمت حراج قابل ترکیب نیستند، مگر در شرایط اعلام شده.</p>
           </div>
           <ButtonLink href="/shop" variant="outline">بازگشت به فروشگاه</ButtonLink>
         </div>
       </section>
 
       <p className="container-luxury mt-10 text-center text-xs text-ink/35">
-        <Link href="/policies/returns" className="inline-flex items-center gap-1 hover:text-primary">شرایط بازگشت کالاهای حراج <ArrowLeft className="h-3 w-3" /></Link>
+        <Link href="/policies/returns" className="inline-flex items-center gap-1 hover:text-primary">شرایط بازگشت کالا‌های حراج <ArrowLeft className="h-3 w-3" /></Link>
       </p>
     </div>
   );
